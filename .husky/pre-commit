@@ -1,0 +1,2 @@
+./.husky/pre-commit-checking/check-branch-name.sh
+npm run lint-staged

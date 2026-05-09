@@ -1,0 +1,14 @@
+<img
+  class="doctor-img"
+  [src]="imageUrl()"
+  [alt]=""
+/>
+
+<div class="info">
+  <span class="info__language">{{ languagesText() }}</span>
+
+  <div class="content">
+    <h3 class="content__name">{{ fullName() }}</h3>
+    <p class="content__position">{{ doctor().position }}</p>
+  </div>
+</div>

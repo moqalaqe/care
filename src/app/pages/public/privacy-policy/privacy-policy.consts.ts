@@ -1,0 +1,15 @@
+export const SECTIONS_HIGHLIGHT: string[] = [
+  'Introduction',
+  'Information we collect',
+  'How we use your information',
+  'How we may share information',
+  'Data security',
+  'Data retention',
+  'Data subject access requests',
+  'Age limitations',
+  'Legal bases for processing personal data',
+  'Newsletters',
+  'Changes to this Privacy Policy',
+  'Storage of information in the Canada',
+  'Contact us',
+];

@@ -1,0 +1,53 @@
+<header class="sysadmin-header">
+  <div class="sysadmin-header__welcome">
+    <h2 class="sysadmin-header__welcome-text">
+      Welcome, {{ dashboard().sysadminWelcomeMessage.firstName }} {{ dashboard().sysadminWelcomeMessage.lastName }} |
+      <span class="sysadmin-header__role"> System Administrator</span>
+    </h2>
+  </div>
+
+  <div class="sysadmin-header__profile">
+    <div
+      class="sysadmin-header__avatar-box"
+      (click)="toggleMenu()"
+      tabindex="0"
+      (keydown.enter)="toggleMenu()"
+    >
+      <img
+        class="sysadmin-header__avatar"
+        [src]="avatarUrl()"
+        alt="avatar"
+      />
+      <img
+        src="assets/svg/down-2.svg"
+        class="sysadmin-header__chevron"
+        [class.open]="isMenuOpened()"
+        alt="menu"
+      />
+    </div>
+
+    <mdcr-button
+      label="Sign out"
+      [styleClass]="BUTTON_STYLES.outlined + ' ' + BUTTON_STYLES.medium"
+      [buttonWidth]="'160px'"
+      (buttonClick)="goToHomepage()"
+    />
+  </div>
+
+  @if (isMenuOpened()) {
+    <div
+      class="sysadmin-header__dropdown"
+      (click)="$event.stopPropagation()"
+      tabindex="0"
+      (keydown.enter)="$event.stopPropagation()"
+    >
+      <a routerLink="/sysadmin-panel/facilities">Facility Management</a>
+      <a routerLink="/sysadmin-panel/patients">Patient Account Management</a>
+      <a routerLink="/sysadmin-panel/subscriptions">Subscription Management</a>
+      <a routerLink="/sysadmin-panel/emr">EMR Repository</a>
+      <a routerLink="/sysadmin-panel/reviews">Reviews Moderation</a>
+      <a routerLink="/sysadmin-panel/system">System Monitoring</a>
+      <a routerLink="/sysadmin-panel/audit">Audit Logs</a>
+    </div>
+  }
+</header>

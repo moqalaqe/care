@@ -1,0 +1,60 @@
+@use 'ui-kit-typography';
+@use 'media-breakpoints' as breakpoints;
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  @include breakpoints.md {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 8px;
+  }
+}
+
+.nav-links {
+  display: flex;
+  gap: 48px;
+
+  @include breakpoints.md {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+a {
+  cursor: pointer;
+  text-decoration: none;
+
+  @extend %subtitle-2;
+}
+
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  @include breakpoints.sm {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+}
+
+mdcr-button {
+  height: 40px;
+}
+
+@include breakpoints.md {
+  mdcr-button {
+    width: 242px;
+  }
+
+  @include breakpoints.sm {
+    mdcr-button {
+      width: 100%;
+    }
+  }
+}

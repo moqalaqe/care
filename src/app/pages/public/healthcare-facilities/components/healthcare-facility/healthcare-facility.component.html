@@ -1,0 +1,69 @@
+<section class="facility">
+  <div class="facility__media">
+    <img
+      class="facility__image"
+      [src]="facilityWithPicture().pictureUrl"
+      alt="Medical Center"
+    />
+  </div>
+  <div class="facility__details">
+    <article class="facility__card">
+      <header class="facility__card-header">
+        <img
+          class="facility__icon"
+          alt="Location"
+          [src]="SVG.location"
+        />
+        <h3 class="facility__card-title">Location</h3>
+      </header>
+      <div class="facility__meta">
+        <div class="facility__meta-item">
+          <span class="facility__meta-label">State</span>
+          <span class="facility__meta-value">{{ facilityWithPicture().state }}</span>
+        </div>
+        <div class="facility__meta-item">
+          <span class="facility__meta-label">City</span>
+          <span class="facility__meta-value">{{ facilityWithPicture().city }}</span>
+        </div>
+        <div class="facility__meta-item">
+          <span class="facility__meta-label">Street</span>
+          <a
+            [href]="googleMapsLink()"
+            class="facility__meta-value facility__meta-value--link"
+            >{{ facilityWithPicture().street }}</a
+          >
+        </div>
+      </div>
+    </article>
+    <article class="facility__card">
+      <header class="facility__card-header">
+        <img
+          class="facility__icon"
+          alt="Contact"
+          [src]="SVG.contact"
+        />
+        <h3 class="facility__card-title">Contact</h3>
+      </header>
+      <div class="facility__meta">
+        <div class="facility__meta-item">
+          <span class="facility__meta-label">Phone Number</span>
+          <span class="facility__meta-value">{{ facilityWithPicture().phoneNumber }}</span>
+        </div>
+        <div class="facility__meta-item">
+          <span class="facility__meta-label">Website</span>
+          <a
+            href="#"
+            class="facility__meta-value facility__meta-value--link"
+            >{{ facilityWithPicture().website }}</a
+          >
+        </div>
+      </div>
+    </article>
+    <mdcr-button
+      routerLink=""
+      [label]="'Book an appointment'"
+      [styleClass]="BUTTON_STYLES.filled + ' ' + BUTTON_STYLES.medium"
+      [buttonWidth]="'205px'"
+    />
+  </div>
+</section>

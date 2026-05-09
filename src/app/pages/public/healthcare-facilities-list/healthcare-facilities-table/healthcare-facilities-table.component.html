@@ -1,0 +1,20 @@
+<div class="facilities-table">
+  <div class="facilities-table__grid">
+    @for (healthcareFacility of pagedHealthcareFacilities(); track healthcareFacility.id) {
+      <mdcr-healthcare-facility-card
+        [healthcareFacility]="healthcareFacility"
+        class="facilities-table__grid-card"
+        (click)="navigateToHealthcareFacility(healthcareFacility.id)"
+      />
+    }
+  </div>
+
+  @if (healthcareFacilities().length > pageSize()) {
+    <mdcr-paginator
+      [page]="page()"
+      [pageSize]="pageSize()"
+      [totalItems]="healthcareFacilities().length"
+      (pageChange)="onPageChange($event)"
+    />
+  }
+</div>

@@ -1,0 +1,132 @@
+<aside
+  class="sidebar"
+  [class.sidebar--collapsed]="isCollapsed()"
+>
+  <div class="sidebar__header">
+    <div
+      class="sidebar__logo-wrapper"
+      (click)="handleWrapperClick()"
+      tabindex="0"
+      (keydown.enter)="handleWrapperClick()"
+    >
+      <div
+        class="sidebar__logo"
+        tabindex="0"
+        (click)="handleLogoClick($event)"
+        role="button"
+        (keydown.enter)="goToMainPage()"
+      >
+        <img
+          class="sidebar__logo-icon"
+          [src]="SVG.logo"
+          alt="Logo"
+        />
+        <h2 class="sidebar__logo-title">{{ LOGO_TITLE }}</h2>
+      </div>
+    </div>
+
+    <button
+      class="sidebar__toggle"
+      (click)="toggle()"
+    >
+      <img
+        [src]="SVG.left1"
+        alt="toggle"
+        class="sidebar__toggle-icon"
+      />
+    </button>
+  </div>
+
+  <nav class="sidebar__menu">
+    <a
+      routerLink="facilities"
+      routerLinkActive="active"
+      class="sidebar__menu-item"
+    >
+      <img
+        src="assets/svg/Work.svg"
+        class="sidebar__menu-icon"
+        alt="facility"
+      />
+      <span class="sidebar__menu-label">Facility Management</span>
+    </a>
+
+    <a
+      routerLink="patients"
+      routerLinkActive="active"
+      class="sidebar__menu-item"
+    >
+      <img
+        src="assets/svg/Group 2.svg"
+        class="sidebar__menu-icon"
+        alt="patient-account"
+      />
+      <span class="sidebar__menu-label">Patient Account Management</span>
+    </a>
+
+    <a
+      routerLink="subscriptions"
+      routerLinkActive="active"
+      class="sidebar__menu-item"
+    >
+      <img
+        src="assets/svg/card.svg"
+        class="sidebar__menu-icon"
+        alt="subscription"
+      />
+      <span class="sidebar__menu-label">Subscription Management</span>
+    </a>
+
+    <a
+      routerLink="emr"
+      routerLinkActive="active"
+      class="sidebar__menu-item"
+    >
+      <img
+        src="assets/svg/Folder 1.svg"
+        class="sidebar__menu-icon"
+        alt="repository"
+      />
+      <span class="sidebar__menu-label">EMR Repository</span>
+    </a>
+
+    <a
+      routerLink="reviews"
+      routerLinkActive="active"
+      class="sidebar__menu-item"
+    >
+      <img
+        src="assets/svg/Verified.svg"
+        class="sidebar__menu-icon"
+        alt="moderation"
+      />
+      <span class="sidebar__menu-label">Reviews Moderation</span>
+    </a>
+
+    <a
+      routerLink="system"
+      routerLinkActive="active"
+      class="sidebar__menu-item"
+    >
+      <img
+        src="assets/svg/Chart.svg"
+        class="sidebar__menu-icon"
+        alt="monitoring"
+      />
+      <span class="sidebar__menu-label">System Monitoring</span>
+    </a>
+
+    <a
+      routerLink="audit"
+      routerLinkActive="active"
+      class="sidebar__menu-item"
+    >
+      <img
+        src="assets/svg/Document  Align Left 14.svg"
+        class="sidebar__menu-icon"
+        alt="audit"
+      />
+      <span class="sidebar__menu-label">Audit Logs</span>
+    </a>
+  </nav>
+</aside>

@@ -1,0 +1,15 @@
+export const BUTTON_STYLES = {
+  filled: 'button-filled',
+  neutralFilled: 'button-neutral-filled',
+  errorFilled: 'button-error-filled',
+  outlined: 'button-outlined',
+  outlinedMuted: 'button-outlined-muted',
+  text: 'button-text',
+  textMuted: 'button-text-muted',
+  neutralOutlined: 'button-neutral-outlined',
+  iconFilled: 'icon-button-filled',
+  medium: 'button-medium',
+  large: 'button-large',
+  error: 'button-error',
+  icon: 'icon-button',
+} as const;

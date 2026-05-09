@@ -1,0 +1,51 @@
+<div class="user-actions">
+  <mdcr-button
+    aria-label="Search"
+    [iconPath]="SVG.inputSearch"
+    [iconAlt]="'Search'"
+    [styleClass]="BUTTON_STYLES.icon"
+  />
+
+  <div class="user-actions__profile">
+    <img
+      class="avatar"
+      [src]="SVG.defaultDoctorImage"
+      alt="User avatar"
+    />
+    <img
+      [src]="SVG.arrowDown"
+      alt="arrow"
+      class="arrow-icon"
+      (click)="toggleMenu()"
+      tabindex="0"
+      (keydown.enter)="toggleMenu()"
+      (keydown.space)="toggleMenu()"
+    />
+  </div>
+
+  @if (isMenuOpened()) {
+    <div
+      #menu
+      class="user-menu"
+      [class.user-menu--open]="isMenuOpened()"
+    >
+      <div class="user-menu__dropdown">
+        <button
+          class="user-menu__item"
+          (click)="openModal()"
+        >
+          <img
+            [src]="SVG.signOut"
+            alt="Sign Out"
+            class="user-menu__icon"
+          />
+          Sign out
+        </button>
+      </div>
+    </div>
+    <mdcr-sign-out-modal
+      [isOpened]="isModalOpened()"
+      (closeModal)="closeModal()"
+    />
+  }
+</div>

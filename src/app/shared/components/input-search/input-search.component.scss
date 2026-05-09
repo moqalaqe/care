@@ -1,0 +1,40 @@
+@use 'ui-kit-buttons';
+@use 'ui-kit-typography';
+
+:host {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.input__icon {
+  position: absolute;
+  left: 12px;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+.input__field {
+  width: 304px;
+  height: 40px;
+  padding: 8px 12px 8px 48px;
+  border-radius: 8px;
+  border: 1px solid var(--stroke-primary);
+  background: var(--bg-primary);
+  
+  @extend %text-16-muted;
+
+  &:hover {
+    border: 1px solid var(--stroke-accent);
+  }
+
+  &:focus {
+    border: 1px solid var(--stroke-accent);
+    outline: none;  
+   
+    &::placeholder {
+      @extend %text-disabled;
+    }
+  }
+}

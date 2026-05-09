@@ -1,0 +1,27 @@
+<div class="container">
+  <div class="container__header">
+    <mdcr-button
+      [label]="buttonMessage()"
+      [iconPath]="SVG.leftBack"
+      [iconAlt]="'Go back'"
+      [styleClass]="BUTTON_STYLES.outlined + ' ' + BUTTON_STYLES.large"
+      (buttonClick)="goBack()"
+    />
+    <mdcr-button
+      [iconPath]="SVG.leftBack"
+      [iconAlt]="'Go back'"
+      [styleClass]="BUTTON_STYLES.icon"
+      (buttonClick)="goBack()"
+    />
+  </div>
+  <div class="container__main">
+    <div class="text">
+      <h4>{{ title() }}</h4>
+      <p>{{ subtitle() }}</p>
+    </div>
+
+    @if (updatedTime()) {
+      <p class="updated-time">{{ updatedTime() }}</p>
+    }
+  </div>
+</div>

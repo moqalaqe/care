@@ -1,0 +1,23 @@
+<div class="container">
+  <div class="container__info">
+    <h3 class="tag-text">HEALTHCARE FACILITIES</h3>
+
+    <pre class="title">
+      Building Health Through <span>Partnership</span>
+    </pre>
+  </div>
+
+  <div class="container__facilities">
+    <mdcr-button
+      [label]="'View All'"
+      [styleClass]="BUTTON_STYLES.text + ' ' + BUTTON_STYLES.medium"
+    />
+    <mdcr-carousel
+      [unitsContent]="cardsCarouselContent()"
+      [unitType]="UNIT_STYLES.card"
+      [autoPlayDelay]="15000"
+      [unitWidth]="unitWidth()"
+      [wrapperWidth]="windowWidth()"
+    />
+  </div>
+</div>

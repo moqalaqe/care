@@ -1,0 +1,103 @@
+@use 'ui-kit-typography';
+
+.sysadmin-widgets {
+  display: flex;
+  justify-content: flex-start;
+
+  &__row {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+  }
+}
+
+.sysadmin-widget {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 4px;
+  background: var(--bg-primary);
+  border-right: 1px solid var(--stroke-secondary-new-200);
+
+  &:last-child {
+    border-right: none;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    padding: 4px 4px 0;
+  }
+
+  &__icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    @extend %text-label-small;
+    color: var(--text-body-primary);
+    text-align: center;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  &__number-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  &__number {
+    @extend %subtitle-primary;
+    font-size: 32px;
+  }
+
+  &__link-icon {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+
+  &__extra {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__extra-title {
+    @extend %text-label-small;  
+    text-align: center;
+  }
+
+  &__extra-number {
+    @extend %text-18-primary;
+    font-weight: 600;
+  }
+
+  &__extra-title-warning {
+    @extend %text-label-small;  
+    text-align: center;
+    color: var(--text-warning);
+  }
+
+  &__extra-number-warning {
+    @extend %text-18-primary;
+    font-weight: 600;
+    color: var(--text-warning);
+  }
+}

@@ -1,0 +1,93 @@
+@use 'ui-kit-typography';
+@use 'media-breakpoints' as breakpoints;
+
+.container {
+    display: flex;
+    padding: 80px 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+
+    @include breakpoints.md {
+        padding: 40px 0;
+        gap: 24px;
+    }
+
+    &__info {
+        display: flex;
+        padding: 0 64px;
+        flex-direction: column;
+        gap: 40px;
+        align-self: stretch;
+
+        @include breakpoints.md {
+            padding: 0 32px;
+            gap: 32px;
+        }
+
+        @include breakpoints.sm {
+            padding: 0 16px;
+        }
+    }
+
+    &__action-buttons {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+
+        @include breakpoints.sm {
+            flex-direction: column;
+            gap: 12px;
+            padding: 0 16px;
+            width: 100%;
+        }
+    }
+}
+
+.info-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    align-self: stretch;
+}
+
+.title {
+    @extend %title;
+
+    text-align: center;
+}
+
+.subtitle {
+    @extend %subtitle-primary;
+}
+
+span {
+    color: var(--text-accent-dark-blue);
+}
+
+hr {
+    padding-top: 34px;
+    border-bottom: 1px solid var(--stroke-secondary-new-200);
+}
+
+pre {
+    white-space: unset;
+    align-self: center;
+    text-align: center;
+
+    @include breakpoints.sm {
+        white-space: pre-line;
+    }
+}
+
+mdcr-button {
+    height: 48px;
+}
+
+@include breakpoints.sm {
+    mdcr-button {
+        width: 100%;
+    }
+}

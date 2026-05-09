@@ -1,0 +1,150 @@
+@use 'ui-kit-vars';
+@use 'ui-kit-typography';
+@use 'media-breakpoints' as breakpoints;
+
+:host {
+  --button-width: 100%;
+}
+
+.container {
+  width: 640px;
+
+  @include breakpoints.md {
+    width: 100%;
+    padding: 0px 16px;
+  }
+
+  .signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    align-self: stretch;
+    margin-bottom: 21px;
+  }
+
+  .container-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  span {
+    padding-left: 14px;
+    color: var(--stroke-error);
+    @extend %text-label-small;
+  }
+
+  mdcr-button {
+    width: 100%;
+    display: flex;
+  }
+}
+
+.inputs-container {
+  display: flex;
+  gap: 16px;
+  align-self: stretch;
+
+  @include breakpoints.md {
+    flex-direction: column;
+    gap: 11px;
+  }
+}
+
+.checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-self: stretch;
+  margin-bottom: 21px;
+
+  @include breakpoints.md {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+
+  @include breakpoints.sm {
+    gap: 16px;
+  }
+}
+
+.width-resolution {
+  width: 100%;
+  gap: 4px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 21px;
+
+  .characterError {
+    color: var(--text-muted);
+  }
+
+  .strongPassword {
+    color: var(--text-success);
+  }
+
+  .error-message {
+    display: flex;
+  }
+
+  &--error {
+    margin-bottom: 0;
+  }
+}
+
+input[type='checkbox'] {
+  border: 1px solid var(--stroke-primary);
+  appearance: none;
+  position: relative;
+  width: 18px;
+  height: 18px;
+  padding: 0px;
+  margin: 0px;
+  border-radius: 2px;
+
+  &+label {
+    display: inline;
+    position: relative;
+    transform: none;
+    left: 0;
+    @extend %text-content;
+  }
+
+  &+label a {
+    color: var(--text-accent-dark-blue);
+    text-decoration: underline;
+    text-underline-offset: 3.25px;
+    text-decoration-thickness: 0.75px;
+  }
+
+  &:checked {
+    background-color: var(--bg-accent-dark-blue);
+    border-color: var(--bg-accent-dark-blue);
+  }
+
+  &:checked::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 6px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+}
+
+
+.buttons {
+  display: flex;
+  gap: 24px;
+  align-self: stretch;
+
+  @include breakpoints.md {
+    gap: 12px;
+    flex-direction: column-reverse;
+  }
+
+}

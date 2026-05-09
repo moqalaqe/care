@@ -1,0 +1,19 @@
+<div class="facility-list">
+  <p class="facility-list__title">Facilities ({{ totalItems() }})</p>
+
+  <div class="facility-list__filters">
+    <mdcr-filters-bar (onFiltersChange)="setFilterOptions($event)" />
+  </div>
+
+  <!-- works with mock data, remove after sprint review  -->
+  <mdcr-facility-table [facilityList]="filteredFacilityList()" />
+
+  <!-- <mdcr-facility-table [facilityList]="facilityList()" /> -->
+
+  <mdcr-paginator
+    [page]="page()"
+    [pageSize]="PAGE_SIZE()"
+    [totalItems]="totalItems()"
+    (pageChange)="onPageChange($event)"
+  />
+</div>

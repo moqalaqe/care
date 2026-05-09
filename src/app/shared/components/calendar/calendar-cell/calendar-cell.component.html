@@ -1,0 +1,13 @@
+@if (date()) {
+  <a
+    class="calendar-day calendar-day--{{ selectionClass() }}"
+    (click)="emitSelect()"
+    (keydown.enter)="emitSelect()"
+    tabindex="0"
+    [class.calendar-day--other-month]="!date().currentMonth"
+  >
+    {{ date().day }}
+  </a>
+} @else {
+  <span class="calendar-day calendar-day--header">{{ day() }}</span>
+}

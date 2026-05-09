@@ -1,0 +1,16 @@
+<div class="container">
+  <div class="inner-container">
+    <p
+      class="step"
+      [class.step--active]="isActive()"
+    >
+      {{ tag() }}
+    </p>
+    <p
+      class="content"
+      [class.content--active]="isActive()"
+    >
+      {{ content() }}
+    </p>
+  </div>
+</div>

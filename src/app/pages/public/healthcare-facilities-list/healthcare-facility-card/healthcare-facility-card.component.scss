@@ -1,0 +1,49 @@
+@use 'ui-kit-typography';
+
+.facility-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__type {
+    align-self: flex-start;
+    display: inline-block;
+    padding: 4px 12px 2px;
+    border-radius: 12px;
+    border: 1px solid var(--stroke-muted);
+
+    @extend %text-16-muted;
+  }
+
+  &__name {
+    @extend %subtitle-dark-blue;
+  }
+}
+
+.facility-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__title {
+      @extend %text-14-muted;
+  }
+
+  &__content {
+    font-weight: 600;
+    @extend %text-content;
+  }
+}
+
+.hicon-icon {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: none;
+  align-self: flex-start;
+}

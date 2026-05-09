@@ -1,0 +1,41 @@
+@use 'ui-kit-vars';
+@use 'media-breakpoints' as breakpoints;
+
+.overlay {
+  position: fixed;
+  z-index: 10;
+  display: flex;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-dialog);
+  align-items: center;
+  justify-content: center;
+}
+
+.content {
+  min-height: 60px;
+  border-radius: 8px;
+  background: var(--bg-primary);
+  height: fit-content;
+  position: relative;
+
+  @include breakpoints.md {
+    margin: 0 16px;
+  }
+}
+
+img {
+  height: 24px;
+  width: 24px;
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  padding: 4.25px;
+  box-sizing: border-box;
+
+  &:hover {
+    cursor: pointer;
+  }
+}

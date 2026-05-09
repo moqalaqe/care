@@ -1,0 +1,14 @@
+<div class="overlay">
+  <div class="content">
+    <img
+      alt="Close"
+      height="15.5"
+      width="15.5"
+      [src]="SVG.blackClose"
+      (click)="closeDialog()"
+      (keydown.enter)="closeDialog()"
+      tabindex="0"
+    />
+    <ng-container #toInsert />
+  </div>
+</div>

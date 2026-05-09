@@ -1,0 +1,15 @@
+@use 'media-breakpoints' as breakpoints;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 18px 0px;
+  min-height: 100vh;
+  justify-content: center;
+
+  @include breakpoints.md {
+    padding: 16px 0px;
+  }
+}

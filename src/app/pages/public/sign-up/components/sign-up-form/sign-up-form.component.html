@@ -1,0 +1,231 @@
+<div class="container">
+  <form
+    [formGroup]="form"
+    class="signup-form"
+  >
+    <div class="inputs-container">
+      <div
+        class="width-resolution"
+        [class.width-resolution--error]="form.get('firstName') | mdcrControlErrors"
+      >
+        <mdcr-input
+          [label]="'First name'"
+          [name]="'firstName'"
+          [placeholder]="'First name'"
+          [type]="'text'"
+          [errors]="form.get('firstName') | mdcrControlErrors"
+          formControlName="firstName"
+        />
+        @if ((form.get('firstName') | mdcrControlErrors)?.[ValidationErrorTypes.REQUIRED]) {
+          <span class="error-message">First name is required</span>
+        } @else if (
+          (form.get('firstName') | mdcrControlErrors)?.[ValidationErrorTypes.MIN_LENGTH] ||
+          (form.get('firstName') | mdcrControlErrors)?.[ValidationErrorTypes.MAX_LENGTH]
+        ) {
+          <span class="error-message">Min 2 and max 20 characters are allowed</span>
+        } @else if ((form.get('firstName') | mdcrControlErrors)?.[ValidationErrorTypes.LEADING_TRAILING_SPACE]) {
+          <span class="error-message">No spaces at the beginning or at the end are allowed</span>
+        } @else if ((form.get('firstName') | mdcrControlErrors)?.[ValidationErrorTypes.CONSECUTIVE_SPACES]) {
+          <span class="error-message">No double spaces are allowed</span>
+        } @else if ((form.get('firstName') | mdcrControlErrors)?.[ValidationErrorTypes.LEADING_TRAILING_HYPHEN]) {
+          <span class="error-message">No hyphens at the beginning or at the end are allowed</span>
+        } @else if ((form.get('firstName') | mdcrControlErrors)?.[ValidationErrorTypes.CONSECUTIVE_HYPHENS]) {
+          <span class="error-message">No double hyphens are allowed</span>
+        } @else if ((form.get('firstName') | mdcrControlErrors)?.[ValidationErrorTypes.ADJACENT_SPACE_HYPHEN]) {
+          <span class="error-message">No adjacent spaces and hyphens are allowed</span>
+        } @else if ((form.get('firstName') | mdcrControlErrors)?.[ValidationErrorTypes.INVALID_CHARACTERS]) {
+          <span class="error-message">Only Latin letters (Aa-Zz), spaces and '-' are allowed</span>
+        } @else if (form.get('firstName') | mdcrControlErrors) {
+          <span class="error-message">Invalid format</span>
+        }
+      </div>
+
+      <div
+        class="width-resolution"
+        [class.width-resolution--error]="form.get('lastName') | mdcrControlErrors"
+      >
+        <mdcr-input
+          [label]="'Last Name'"
+          [name]="'lastName'"
+          [placeholder]="'Last Name'"
+          [type]="'text'"
+          [errors]="form.get('lastName') | mdcrControlErrors"
+          formControlName="lastName"
+        />
+        @if ((form.get('lastName') | mdcrControlErrors)?.[ValidationErrorTypes.REQUIRED]) {
+          <span class="error-message">Last name is required</span>
+        } @else if (
+          (form.get('lastName') | mdcrControlErrors)?.[ValidationErrorTypes.MIN_LENGTH] ||
+          (form.get('lastName') | mdcrControlErrors)?.[ValidationErrorTypes.MAX_LENGTH]
+        ) {
+          <span class="error-message">Min 2 and max 20 characters are allowed</span>
+        } @else if ((form.get('lastName') | mdcrControlErrors)?.[ValidationErrorTypes.LEADING_TRAILING_SPACE]) {
+          <span class="error-message">No spaces at the beginning or at the end are allowed</span>
+        } @else if ((form.get('lastName') | mdcrControlErrors)?.[ValidationErrorTypes.LEADING_TRAILING_SPECIAL_CHAR]) {
+          <span class="error-message">No hyphens or apostrophes at the beginning or at the end are allowed</span>
+        } @else if ((form.get('lastName') | mdcrControlErrors)?.[ValidationErrorTypes.INVALID_CHARACTERS]) {
+          <span class="error-message">Only Latin letters (Aa-Zz), spaces and '-', ''' are allowed</span>
+        } @else if (
+          (form.get('lastName') | mdcrControlErrors)?.[ValidationErrorTypes.ADJACENT_SPECIAL_CHARS_OR_SPACE]
+        ) {
+          <span class="error-message">No double spaces, hyphens, apostrophes or adjacent combinations are allowed</span>
+        } @else if (form.get('lastName') | mdcrControlErrors) {
+          <span class="error-message">Invalid format</span>
+        }
+      </div>
+    </div>
+
+    <div
+      class="width-resolution"
+      [class.width-resolution--error]="form.get('phoneNumber') | mdcrControlErrors"
+    >
+      <mdcr-input
+        [label]="'Phone Number'"
+        [name]="'phoneNumber'"
+        [placeholder]="'Phone Number'"
+        [type]="'text'"
+        [errors]="form.get('phoneNumber') | mdcrControlErrors"
+        formControlName="phoneNumber"
+      />
+      @if ((form.get('phoneNumber') | mdcrControlErrors)?.[ValidationErrorTypes.ALREADY_IN_USE]) {
+        <span class="error-message">This phone number is already in use by another account.</span>
+      } @else if ((form.get('phoneNumber') | mdcrControlErrors)?.[ValidationErrorTypes.REQUIRED]) {
+        <span class="error-message">Phone number is required</span>
+      } @else if ((form.get('phoneNumber') | mdcrControlErrors)?.[ValidationErrorTypes.INVALID_FORMAT]) {
+        <span class="error-message">Must start with '+ ' followed by digits</span>
+      } @else if ((form.get('phoneNumber') | mdcrControlErrors)?.[ValidationErrorTypes.INVALID_SPACES]) {
+        <span class="error-message">Only one space after '+' is allowed</span>
+      } @else if ((form.get('phoneNumber') | mdcrControlErrors)?.[ValidationErrorTypes.NON_DIGIT_CHARACTERS]) {
+        <span class="error-message">Phone number can take digits only</span>
+      } @else if ((form.get('phoneNumber') | mdcrControlErrors)?.[ValidationErrorTypes.INVALID_LENGTH]) {
+        <span class="error-message">Min 5 and max 16 digits are allowed</span>
+      } @else if (form.get('phoneNumber') | mdcrControlErrors) {
+        <span class="error-message">Invalid format</span>
+      }
+    </div>
+
+    <div
+      class="width-resolution"
+      [class.width-resolution--error]="form.get('email') | mdcrControlErrors"
+    >
+      <mdcr-input
+        [label]="'E-mail'"
+        [name]="'email'"
+        [placeholder]="'E-mail'"
+        [type]="'email'"
+        [errors]="form.get('email') | mdcrControlErrors"
+        formControlName="email"
+      />
+      @if ((form.get('email') | mdcrControlErrors)?.[ValidationErrorTypes.REQUIRED]) {
+        <span class="error-message">Email is required</span>
+      } @else if ((form.get('email') | mdcrControlErrors)?.[ValidationErrorTypes.ALREADY_IN_USE]) {
+        <span class="error-message">This email is already in use by another account.</span>
+      } @else if ((form.get('email') | mdcrControlErrors)?.[ValidationErrorTypes.NO_SPACES]) {
+        <span class="error-message">No spaces are allowed</span>
+      } @else if ((form.get('email') | mdcrControlErrors)?.[ValidationErrorTypes.INVALID_FORMAT]) {
+        <span class="error-message">Must contain one and only one '&#64;' symbol</span>
+      } @else if ((form.get('email') | mdcrControlErrors)?.[ValidationErrorTypes.MAX_LENGTH]) {
+        <span class="error-message">Max 100 characters are accepted</span>
+      } @else if ((form.get('email') | mdcrControlErrors)?.[ValidationErrorTypes.LOCAL_PART_LENGTH]) {
+        <span class="error-message">Min 1 and max 63 characters before '&#64;'</span>
+      } @else if ((form.get('email') | mdcrControlErrors)?.[ValidationErrorTypes.INVALID_LOCAL_PART_CHARS]) {
+        <span class="error-message">Special characters in local part cannot be at start/end or consecutive</span>
+      } @else if ((form.get('email') | mdcrControlErrors)?.[ValidationErrorTypes.INVALID_LOCAL_PART_CHARACTERS]) {
+        <span class="error-message">Local part allows letters, numbers, '.', '_', '-'</span>
+      } @else if ((form.get('email') | mdcrControlErrors)?.[ValidationErrorTypes.INVALID_DOMAIN]) {
+        <span class="error-message">Domain must have at least one '.'</span>
+      } @else if ((form.get('email') | mdcrControlErrors)?.[ValidationErrorTypes.DOMAIN_NAME_LENGTH]) {
+        <span class="error-message">Domain name min 1 and max 63 characters</span>
+      } @else if ((form.get('email') | mdcrControlErrors)?.[ValidationErrorTypes.INVALID_DOMAIN_NAME_CHARS]) {
+        <span class="error-message">Special characters in domain cannot be at start/end or consecutive</span>
+      } @else if ((form.get('email') | mdcrControlErrors)?.[ValidationErrorTypes.INVALID_DOMAIN_NAME_CHARACTERS]) {
+        <span class="error-message">Domain name allows letters, numbers, '-'</span>
+      } @else if ((form.get('email') | mdcrControlErrors)?.[ValidationErrorTypes.INVALID_TLD]) {
+        <span class="error-message">TLD min 2 letters only</span>
+      } @else if (form.get('email') | mdcrControlErrors) {
+        <span class="error-message">Invalid format. Consider ex.: johndoe&#64;example.com</span>
+      }
+    </div>
+
+    <div
+      class="width-resolution"
+      [class.width-resolution--error]="form.get('password') | mdcrControlErrors"
+    >
+      <mdcr-input
+        [label]="'Password'"
+        [name]="'password'"
+        [placeholder]="'Password'"
+        [type]="'password'"
+        [errors]="form.get('password') | mdcrControlErrors"
+        formControlName="password"
+      />
+      @if ((form.get('password') | mdcrControlErrors)?.[ValidationErrorTypes.REQUIRED]) {
+        <span class="error-message">Password is required</span>
+      } @else if ((form.get('password') | mdcrControlErrors)?.[ValidationErrorTypes.NO_SPACES]) {
+        <span class="error-message">No spaces are allowed</span>
+      } @else if ((form.get('password') | mdcrControlErrors)?.[ValidationErrorTypes.LENGTH]) {
+        <span class="error-message">Min 8 and max 20 characters are allowed</span>
+      } @else if ((form.get('password') | mdcrControlErrors)?.[ValidationErrorTypes.STRONG_PASSWORD]) {
+        <span class="error-message">Min 1 uppercase, 1 lowercase, 1 number, and 1 special character are necessary</span>
+      } @else if ((form.get('password') | mdcrControlErrors)?.[ValidationErrorTypes.CONSECUTIVE_CHARS]) {
+        <span class="error-message">Only 2 adjacent identical characters are allowed</span>
+      } @else if (form.get('password') | mdcrControlErrors) {
+        <span class="error-message">Invalid format. Consider ex.: Str0ngPa$$word!</span>
+      }
+    </div>
+
+    <div
+      class="width-resolution"
+      [class.width-resolution--error]="confirmPasswordErrors"
+    >
+      <mdcr-input
+        [label]="'Confirm Password'"
+        [name]="'confirmPassword'"
+        [placeholder]="'Confirm Password'"
+        [type]="'password'"
+        [errors]="confirmPasswordErrors"
+        formControlName="confirmPassword"
+      />
+      @if (confirmPasswordErrors) {
+        <span class="error-message">Passwords are not the same</span>
+      }
+    </div>
+
+    <div class="checkboxes">
+      <div class="container-checkbox">
+        <input
+          class="input-checkbox"
+          name="terms"
+          type="checkbox"
+          formControlName="terms"
+          id="terms"
+        />
+        <label for="terms">I agree to the <a routerLink="/terms-conditions">Terms and Conditions</a></label>
+      </div>
+      <div class="container-checkbox">
+        <input
+          class="input-checkbox"
+          name="privacy"
+          type="checkbox"
+          formControlName="privacy"
+          id="privacy"
+        />
+        <label for="privacy">I agree to the <a routerLink="/privacy-policy">Privacy Policy</a></label>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <mdcr-button
+        [label]="'Back to Homepage'"
+        [styleClass]="BUTTON_STYLES.outlined + ' ' + BUTTON_STYLES.large"
+        (buttonClick)="goToHomepage()"
+      />
+      <mdcr-button
+        [label]="'Sign Up'"
+        [styleClass]="BUTTON_STYLES.filled + ' ' + BUTTON_STYLES.large"
+        [disabled]="!isFormInputsValid"
+        (buttonClick)="submitForm()"
+      />
+    </div>
+  </form>
+</div>

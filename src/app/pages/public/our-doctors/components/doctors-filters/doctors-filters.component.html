@@ -1,0 +1,43 @@
+<div class="filters-container">
+  <!-- Search Input -->
+  <mdcr-input-search
+    [type]="'text'"
+    [placeholder]="'Type name or position'"
+    [iconPath]="SVG.inputSearch"
+    [iconAlt]="'Search'"
+    [value]="searchTerm"
+    (valueChange)="searchTerm = $event; onSearchChange()"
+  />
+
+  <!-- Language Dropdown -->
+  <mdcr-multi-select
+    [options]="languageOptions"
+    [placeholder]="'Language'"
+    [value]="selectedLanguages"
+    (valueChange)="selectedLanguages = $event; onLanguageChange()"
+  />
+
+  <!-- Position Dropdown -->
+  <mdcr-multi-select
+    [options]="positionOptions"
+    [placeholder]="'Position'"
+    [value]="selectedPositions"
+    (valueChange)="selectedPositions = $event; onPositionChange()"
+  />
+
+  <!-- Sort Dropdown -->
+  <mdcr-single-select
+    [options]="sortOptions"
+    [placeholder]="'Sort by Last Name'"
+    [value]="selectedSort"
+    (valueChange)="onSortChange($event)"
+  />
+
+  <!-- Clear Filters Button -->
+  <mdcr-button
+    [label]="'Clear All Filters'"
+    [styleClass]="BUTTON_STYLES.text + ' ' + BUTTON_STYLES.medium"
+    [iconPath]="SVG.closeBlue"
+    (buttonClick)="onClearAll()"
+  />
+</div>

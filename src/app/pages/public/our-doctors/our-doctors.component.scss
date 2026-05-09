@@ -1,0 +1,37 @@
+@use 'ui-kit-vars' as *;
+@use 'ui-kit-typography' as *;
+@use 'ui-kit-buttons' as *;
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px;
+  background-color: var(--bg-primary);
+}
+
+.our-doctors {
+  &__title {
+    @extend %subtitle-primary;
+    margin: 0 0 16px;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    margin: 8px 0;
+  }
+
+  &__link {
+    @extend %button-outlined;
+    display: inline-block;
+    text-decoration: none;
+    padding: 8px 12px;
+    color:var(--text-accent-blue);
+  }
+}
+
+

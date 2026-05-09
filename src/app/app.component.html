@@ -1,0 +1,16 @@
+<div class="app-container">
+  @if (isHeaderAndFooterVisible()) {
+    <mdcr-header />
+  }
+
+  <router-outlet />
+
+  @if (isHeaderAndFooterVisible()) {
+    <mdcr-footer />
+  }
+
+  <mdcr-sign-out-modal
+    [isOpened]="signOutModalService.isModalOpened()"
+    (closeModal)="signOutModalService.close()"
+  />
+</div>

@@ -1,0 +1,67 @@
+<div class="container">
+  <p class="container__title">{{ configData.title }}</p>
+  <p class="container__subtitle">{{ configData.subtitle }}</p>
+
+  <form
+    class="form"
+    [formGroup]="form"
+    (ngSubmit)="onSubmit()"
+  >
+    <div
+      class="form__code-section"
+      formArrayName="codeDigits"
+    >
+      <div class="code-field">
+        @for (digit of codeDigits; track $index) {
+          <input
+            #codeInput
+            class="code-digit"
+            type="text"
+            [formControlName]="$index"
+            (input)="onInput($event, $index)"
+            [class.code-digit--invalid]="showVerificationFailedMessage()"
+          />
+        }
+      </div>
+      @if (showVerificationFailedMessage()) {
+        <p class="error-message">Incorrect code. You have {{ attemptsLeft() }} attempts left.</p>
+      }
+    </div>
+
+    <div class="form__actions">
+      <mdcr-button
+        data-btn="code-verification-close"
+        class="grow"
+        [label]="'Cancel'"
+        [styleClass]="BUTTON_STYLES.outlined + ' ' + BUTTON_STYLES.medium"
+        [buttonWidth]="'100%'"
+        (buttonClick)="onClose()"
+      />
+      <mdcr-button
+        data-btn="code-verification-submit"
+        class="grow"
+        [label]="'Verify'"
+        [styleClass]="BUTTON_STYLES.filled + ' ' + BUTTON_STYLES.medium"
+        [buttonWidth]="'100%'"
+        [disabled]="form.invalid || showVerificationFailedMessage() || onVerify()"
+        [type]="'button'"
+        (buttonClick)="onSubmit()"
+      />
+    </div>
+  </form>
+
+  <div class="container__resend">
+    @if (canResend()) {
+      <mdcr-button
+        data-btn="code-verification-resend"
+        [label]="configData.resendMessage"
+        [styleClass]="BUTTON_STYLES.text + ' ' + BUTTON_STYLES.medium"
+        (buttonClick)="onResend()"
+      />
+    } @else {
+      <p class="timer-message">
+        You can request a new code in <span class="timer-message__count">{{ timerValue() | mdcrTimeFormat }}</span>
+      </p>
+    }
+  </div>
+</div>

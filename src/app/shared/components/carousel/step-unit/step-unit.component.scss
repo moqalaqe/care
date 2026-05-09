@@ -1,0 +1,37 @@
+@use 'ui-kit-typography';
+
+:host {
+    --unit-width: unset;
+}
+
+.container {
+    display: flex;
+    width: var(--unit-width);
+    align-items: center;
+    height: 90px;
+}
+
+.inner-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: auto;
+}
+
+.step {
+    align-self: center;
+    
+    @extend %text-14-muted;
+}
+
+.step.step--active {
+    @extend %text-subtitle-dark-blue;
+}
+
+.content {
+    @extend %text-18-muted;
+}
+
+.content.content--active {
+    @extend %subtitle-primary;
+}

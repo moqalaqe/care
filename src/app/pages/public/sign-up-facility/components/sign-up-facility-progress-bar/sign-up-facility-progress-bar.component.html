@@ -1,0 +1,99 @@
+@if (!isDesktop) {
+  @switch (stage()) {
+    @case (1) {
+      <p class="section-header">Account Role Selections</p>
+    }
+    @case (2) {
+      <p class="section-header">Healthcare Facility Details</p>
+    }
+    @case (3) {
+      <p class="section-header">Head of Healthcare Facility Details</p>
+    }
+  }
+}
+
+<div class="progress-bar">
+  <div
+    class="progress-bar__section"
+    [class.progress-bar__section--active]="stage() === 1"
+  >
+    @if (isDesktop) {
+      <p class="progress-bar__text">Account Role Selection</p>
+    }
+    @if (stage() > 1) {
+      <div
+        class="progress-bar__status-icon"
+        aria-label="Step 1 complete"
+      >
+        <img
+          [src]="SVG.checkSign"
+          alt="Step 1 complete"
+          loading="lazy"
+        />
+      </div>
+    } @else {
+      <div
+        class="progress-bar__status"
+        [attr.aria-current]="stage() === 1 ? 'step' : null"
+      >
+        1
+      </div>
+    }
+  </div>
+
+  <div
+    class="progress-bar__section"
+    [class.progress-bar__section--active]="stage() === 2"
+  >
+    @if (isDesktop) {
+      <p class="progress-bar__text">Healthcare Facility Details</p>
+    }
+    @if (stage() > 2) {
+      <div
+        class="progress-bar__status-icon"
+        aria-label="Step 2 complete"
+      >
+        <img
+          [src]="SVG.checkSign"
+          alt="Step 2 complete"
+          loading="lazy"
+        />
+      </div>
+    } @else {
+      <div
+        class="progress-bar__status"
+        [attr.aria-current]="stage() === 2 ? 'step' : null"
+      >
+        2
+      </div>
+    }
+  </div>
+
+  <div
+    class="progress-bar__section"
+    [class.progress-bar__section--active]="stage() === 3"
+  >
+    @if (isDesktop) {
+      <p class="progress-bar__text">Head of Healthcare Facility Details</p>
+    }
+    @if (stage() > 3) {
+      <div
+        class="progress-bar__status-icon"
+        aria-label="Step 3 complete"
+      >
+        <img
+          [src]="SVG.checkSign"
+          alt="Step 3 complete"
+          loading="lazy"
+        />
+      </div>
+    } @else {
+      <div
+        class="progress-bar__status"
+        [attr.aria-current]="stage() === 3 ? 'step' : null"
+      >
+        3
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,39 @@
+<div class="container">
+  <nav class="nav-links">
+    @if (!isLogged()) {
+      <a [routerLink]="APPLICATION_ROUTES.healthcareFacilities">Healthcare Facilities</a>
+      <a [routerLink]="APPLICATION_ROUTES.clinicians">Clinicians</a>
+    } @else {
+      <a [routerLink]="APPLICATION_ROUTES.clinicians">Clinicians</a>
+      <a>Configuration</a>
+    }
+  </nav>
+
+  <div class="action-buttons">
+    @if (!isLogged()) {
+      <mdcr-button
+        routerLink="/sign-in"
+        [label]="'Sign In'"
+        [styleClass]="BUTTON_STYLES.outlined + ' ' + BUTTON_STYLES.medium"
+        [buttonWidth]="isDesktop ? '160px' : isMobile ? '100%' : '230px'"
+      />
+      <mdcr-button
+        routerLink="/sign-up-facility"
+        [label]="'Create an Account'"
+        [styleClass]="BUTTON_STYLES.filled + ' ' + BUTTON_STYLES.medium"
+        [buttonWidth]="isMobile ? '100%' : '212px'"
+      />
+    } @else {
+      @if (!isDesktop) {
+        <mdcr-button
+          (click)="openModal()"
+          [label]="'Sign Out'"
+          [styleClass]="BUTTON_STYLES.filled + ' ' + BUTTON_STYLES.medium"
+          [buttonWidth]="isMobile ? '100%' : '212px'"
+        />
+      } @else {
+        <mdcr-header-auth-menu />
+      }
+    }
+  </div>
+</div>

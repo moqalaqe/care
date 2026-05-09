@@ -1,0 +1,70 @@
+:root {
+  --bg-primary: #fff;
+  --bg-secondary: #f4f7f9;
+  --bg-dialog: rgba(23, 37, 75, 0.8);
+  --bg-accent-dark-blue: #1a44b9;
+  --bg-accent-blue: #1b93f0;
+  --bg-disabled: #e9ecf3;
+  --bg-muted: #505b79;
+  --bg-accent-light-blue: #c6e0f4;
+  --bg-state-layer-hovered-grey: rgba(80, 91, 121, 0.08);
+  --bg-light-red: #fef2f2;
+  --bg-dark-purple: #3730a3;
+  --bg-overlay: rgba(0, 0, 0, 0.3);
+  --bg-error: #e23636;
+  --bg-start-date: rgba(27, 147, 240, 0.50);
+  --bg-range-date: rgba(27, 147, 240, 0.10);
+  --bg-selected-range: #ddd;
+
+  --button-active-background: rgba(8, 61, 206, 0.12);
+  --button-on-hover-background: rgba(8, 61, 206, 0.08);
+
+  --stroke-accent: #1a44b9;
+  --stroke-disabled: #d4d9e5;
+  --stroke-error: #e23636;
+  --stroke-success: #99d161;
+  --stroke-primary: #505b79;
+  --stroke-muted: #c1c1c1;
+  --stroke-secondary: #C6E0F4;
+  --stroke-secondary-new: #6499c1;
+  --stroke-secondary-new-200: #d3e8f0;
+  --stroke-warning: #ed8936;
+
+  --text-accent-blue: #1b93f0;
+  --text-accent-dark-blue: #1a44b9;
+  --text-gray: #535862;
+  --text-body-primary: #3e5492;
+  --text-body-secondary: #fff;
+  --text-body-tertiary: #3176aa;
+  --text-muted: #505b79;
+  --text-success: #418003;
+  --text-error: #bb2c2c;
+  --text-dark-gray: #374151;
+  --text-dark-red: #dc2626;
+  --text-warning: #B65903;
+  --text-disabled: #D4D9E5;
+  --text-calendar: #333333;
+  --text-calendar-other-month: #aaaaaa;
+  --text-black: #000000;
+
+  --button-filled-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --card-shadow: 0px 4px 16px 0px rgba(26, 68, 185, 0.18);
+  --card-shadow-adaptive: 0px 4px 8px 0px rgba(26, 68, 185, 0.12);
+  --card-shadow-2: 0 1px 2px 0 rgba(0, 0, 0, 0.3), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --menu-shadow: 0 1px 2px 0 rgba(26, 68, 185, 0.3), 0 2px 6px 0 rgba(26, 68, 185, 0.15);
+  --button-error-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --modal-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  --cookie-consent-shadow: 0px 2px 6px 2px rgba(26, 68, 185, 0.15), 0px 1px 2px 0px rgba(26, 68, 185, 0.3);
+  --dropdown-shadow: 0 1px 12px 0 rgba(43, 54, 98, 0.10), 0 2px 6px 0 rgba(194, 217, 250, 0.10);
+  --calendar-shadow: 0 4px 16px 0 rgba(26, 68, 185, 0.18);
+
+  --bg-gradient-color-1: #1a44b914 8%;
+  --bg-gradient-color-2: #d7ff5f05 2%;
+  --bg-gradient-color-3: #2fb91a05 2%;
+  --bg-gradient-color-4: #00eaff0a 4%;
+
+  --bg-gradient-1-x-position: 89.7265625%;
+  --bg-gradient-1-y-position: 10.468750000000004%;
+  --bg-gradient-2-x-position: 15.546875000000004%;
+  --bg-gradient-2-y-position: 85.234375%;
+}

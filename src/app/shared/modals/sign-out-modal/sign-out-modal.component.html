@@ -1,0 +1,45 @@
+@if (isOpened()) {
+  <div
+    class="modal"
+    (click)="onOverlayClick($event)"
+    (keydown.escape)="onCloseModal()"
+    tabindex="0"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="modal__box">
+      <div class="modal__content">
+        <div class="modal__header">
+          <h3 class="title">Confirm Sign Out</h3>
+          <mdcr-button
+            (click)="onCloseModal()"
+            aria-label="Close"
+            [iconPath]="SVG.closeGrey"
+            [iconAlt]="'Close'"
+            [styleClass]="BUTTON_STYLES.icon"
+          />
+        </div>
+
+        <p class="modal__text">
+          Are you sure you want to sign out?<br />
+          You will be signed out of your account and redirected to the main page.
+        </p>
+      </div>
+
+      <div class="modal__actions">
+        <mdcr-button
+          label="Cancel"
+          [styleClass]="BUTTON_STYLES.outlinedMuted + ' ' + (isDesktop ? BUTTON_STYLES.medium : BUTTON_STYLES.large)"
+          (click)="onCloseModal()"
+          [buttonWidth]="isDesktop ? '250px' : '100%'"
+        />
+        <mdcr-button
+          label="Sign Out"
+          [styleClass]="BUTTON_STYLES.error + ' ' + (isDesktop ? BUTTON_STYLES.medium : BUTTON_STYLES.large)"
+          (click)="onSignOut()"
+          [buttonWidth]="isDesktop ? '250px' : '100%'"
+        />
+      </div>
+    </div>
+  </div>
+}

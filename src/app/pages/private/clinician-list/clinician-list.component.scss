@@ -1,0 +1,125 @@
+@use 'ui-kit-vars' as *;
+@use 'ui-kit-typography' as *;
+
+:host {
+  display: block;
+  background-color: var(--bg-primary);
+}
+
+.clinicians {
+  padding: 32px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__title {
+    @extend %subtitle-primary;
+    color: var(--text-accent-dark-blue);
+  }
+
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-primary);
+    border: 1px solid var(--stroke-primary);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  &__table-head {
+    background: var(--bg-secondary);
+  }
+
+  &__table-row {
+    border-bottom: 1px solid var(--stroke-secondary-new-200);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__table-cell {
+    padding: 12px 16px;
+    text-align: left;
+    @extend %text-content;
+
+    &--actions {
+      width: 80px;
+      text-align: right;
+    }
+
+    &--link {
+      @extend %button-text;
+    }
+  }
+
+  &__trash-btn {
+    background: none;
+    border: none;
+
+    img {
+      filter: none;
+    }
+
+    &:hover img {
+      filter: brightness(0) saturate(100%) invert(29%) sepia(90%) saturate(6000%) hue-rotate(350deg) brightness(90%)
+        contrast(100%);
+    }
+  }
+
+  &__empty {
+    text-align: center;
+    padding: 64px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__empty-icon {
+    width: var(--empty-icon-width, 225px);
+    height: var(--empty-icon-height, 165px);
+    margin-bottom: 12px;
+  }
+
+  &__empty-text {
+    @extend %text-20-subtitle;
+    text-align: center;
+  }
+
+  &__not-found {
+    text-align: center;
+    padding: 64px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__not-found-icon {
+    width: 140px;
+    height: auto;
+  }
+
+  &__not-found-title {
+    @extend %text-24-blue;
+  }
+
+  &__not-found-subtitle {
+    @extend %text-18-primary;
+    text-align: center;
+  }
+}

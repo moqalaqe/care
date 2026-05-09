@@ -1,0 +1,16 @@
+<button
+  [class]="styleClass()"
+  [type]="type()"
+  (click)="buttonClick.emit()"
+  [disabled]="disabled()"
+>
+  @if (iconPath()) {
+    <img
+      [alt]="iconAlt()"
+      [src]="iconPath()"
+    />
+  }
+  @if (label()) {
+    {{ label() }}
+  }
+</button>

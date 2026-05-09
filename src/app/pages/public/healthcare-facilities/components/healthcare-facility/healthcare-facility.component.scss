@@ -1,0 +1,123 @@
+@use 'media-breakpoints' as breakpoints;
+@use 'ui-kit-typography';
+
+.facility {
+  display: flex;
+  gap: 20px;
+  max-width: 100%;
+  margin: auto;
+  align-items: flex-start;
+  background-color: var(--bg-primary);
+  min-height: 448px;
+  padding: 40px 64px 80px;
+  @include breakpoints.xl {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__media {
+    max-width: 528px;
+    @include breakpoints.md {
+      width: 90vw;
+    }
+  }
+
+  &__image {
+    max-width: 528px;
+    height: 356px;
+    border-radius: 10px;
+    object-fit: cover;
+    box-shadow: var(--card-shadow-adaptive);
+    @include breakpoints.md {
+      width: 90vw;
+      height: 286px;
+    }
+  }
+
+  &__details {
+    flex: 1;
+  }
+
+  &__card {
+    background: var(--bg-secondary);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 35px;
+    min-height: 123px;
+    box-shadow: var(--card-shadow-adaptive);
+    overflow: hidden;
+    @include breakpoints.md {
+      width: 90vw;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+  }
+
+  &__card-header {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 8px;
+    align-items: center;
+  }
+
+  &__card-title {
+    @extend %text-20-subtitle;
+    color: var(--text-accent-dark-blue);
+    margin: 0;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 8px;
+    @include breakpoints.md {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+  }
+
+  &__meta-item {
+    min-width: 150px;
+    display: flex;
+    flex-direction: column;
+    @include breakpoints.md {
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+    }
+  }
+
+  &__meta-label {
+    @extend %text-16-muted;
+    color: var(--text-muted);
+  }
+
+  &__meta-value {
+    @extend %text-subtitle-dark-blue;
+    margin-top: 9px;
+    color: var(--text-muted);
+    @include breakpoints.md {
+      margin-top: 0;
+      padding-top: 1px;
+    }
+  }
+
+  &__meta-value--link {
+    color: var(--text-accent-blue);
+    text-decoration: underline;
+  }
+
+  mdcr-button {
+    margin-top: 24px;
+    @include breakpoints.md {
+      display: flex;
+      justify-content: center;
+      margin: 24px auto 0;
+    }
+  }
+}

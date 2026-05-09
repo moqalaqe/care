@@ -1,0 +1,78 @@
+@use 'ui-kit-vars';
+@use 'ui-kit-typography';
+
+.container {
+  position: relative;
+  width: 100%;
+  display: block;
+}
+
+input {
+  border: 1px solid var(--stroke-primary);
+  border-radius: 8px;
+  padding: 16px;
+  padding-right: 0;
+  width: 100%;
+  @extend %text-16-muted;
+
+  &.invalid {
+    border: 1px solid var(--stroke-error);
+    outline-color: var(--stroke-error);
+  }
+
+  &.invalid::placeholder {
+    color: var(--stroke-error);
+  }
+
+  &:not(.invalid):focus,
+  &:not(.invalid):focus-visible {
+    border: 1px solid var(--stroke-accent);
+    outline-color: var(--stroke-accent);
+  }
+
+  &:focus + label,
+  &:not(:placeholder-shown) + label {
+    display: block;
+    color: var(--text-accent-dark-blue);
+  }
+
+  &:focus::placeholder {
+    color: transparent;
+  }
+
+  &::placeholder {
+    @extend %text-16-muted;
+  }
+
+  &:not(:focus):not(.invalid):hover {
+    padding: 15px;
+    border: 2px solid var(--stroke-secondary-new);
+  }
+
+  &:not(:focus):not(.invalid):hover::placeholder {
+    color: var(--text-body-primary);
+  }
+}
+
+.input-visible {
+  top: 50%;
+  position: absolute;
+  padding-right: 12.5px;
+  transform: translate(-100%, -50%);
+}
+
+label {
+  top: 0;
+  left: 14px;
+  display: none;
+  position: absolute;
+  transform: translate(0%, -50%);
+  background-color: rgba(var(--bg-primary-rgb), 0.1);
+  backdrop-filter: blur(24px);
+  padding: 0 4px;
+  @extend %text-label-small;
+
+  &.invalid {
+    color: var(--stroke-error);
+  }
+}

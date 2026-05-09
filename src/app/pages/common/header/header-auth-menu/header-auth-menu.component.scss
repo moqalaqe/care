@@ -1,0 +1,94 @@
+@use 'ui-kit-typography';
+
+:host {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  a {
+    cursor: pointer;
+    text-decoration: none;
+    @extend %text-blue;
+  }
+}
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    
+    &__profile {
+     position: relative;   
+     display: flex;
+     align-items: center;
+     gap: 8px;
+     margin-left: 24px;
+    }  
+
+    .user-menu { 
+        opacity: 1; 
+        transform: translateY(0) scale(1); 
+        pointer-events: auto; 
+    }
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.arrow-icon {
+  background: transparent;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+.user-menu {
+  position: absolute;
+  top: 64px;
+  right: 64px;
+  width: 221px;
+  z-index: 1000;
+  padding: 8px 0;
+  background: var(--bg-primary);
+  box-shadow: var(--menu-shadow);
+  border-radius: 4px;
+  opacity: 0;
+  transform: translateY(-4px) scale(0.98);
+  pointer-events: none;
+
+  &--open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background: transparent;
+    padding: 8px 12px;
+    width: 100%;
+    height: 56px;
+
+    @extend %text-18-muted;
+
+    &:hover {
+      background: var(--bg-state-layer-hovered-grey);
+    }
+
+    &.focus {
+      background: var(--bg-accent-light-blue);
+    }
+  }
+}

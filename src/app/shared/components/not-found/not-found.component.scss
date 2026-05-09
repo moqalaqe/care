@@ -1,0 +1,33 @@
+@use 'ui-kit-typography';
+
+:host { 
+  display: flex;
+  background-color: var(--bg-primary);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  align-self: stretch;
+  height: 986px;
+}  
+
+.content{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+    &__icon {
+      width: 140px;
+      height: 140px;
+      margin-bottom: 32px; 
+    }
+
+  &__title {
+    @extend %text-24-blue;
+    margin: 0 0 8px; 
+  }
+
+  &__subtitle { 
+    @extend %text-20-subtitle;
+    margin: 0 0 48px;
+  }
+}

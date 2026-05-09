@@ -1,0 +1,100 @@
+<div class="signin">
+  <div class="signin__form-container">
+    <div class="signin__header">
+      <img
+        alt="Logo"
+        [src]="SVG.logo"
+        class="signin__logo"
+      />
+      <h1 class="signin__title">Welcome Back</h1>
+      <p>Access your account to book, track, and manage your care</p>
+    </div>
+    <form
+      [formGroup]="signinForm"
+      (ngSubmit)="onSubmit()"
+      class="signin__form"
+    >
+      <div class="signin__inputs">
+        <div>
+          <mdcr-input
+            [label]="'E-mail'"
+            [name]="'email'"
+            [placeholder]="'E-mail'"
+            [type]="'email'"
+            [errors]="signinForm.get('email')?.touched ? signinForm.get('email')?.errors : null"
+            formControlName="email"
+          />
+          @if (signinForm.get('email')?.invalid && signinForm.get('email')?.touched) {
+            <div class="signin__message signin__message--inline">
+              Incorrect email address. The email you entered is incorrect. Please try again.
+            </div>
+          }
+        </div>
+        <div>
+          <mdcr-input
+            [label]="'Password'"
+            [name]="'password'"
+            [placeholder]="'Password'"
+            [type]="'password'"
+            [errors]="signinForm.get('password')?.touched ? signinForm.get('password')?.errors : null"
+            formControlName="password"
+          />
+          @if (signinForm.get('password')?.invalid && signinForm.get('password')?.touched) {
+            <div class="signin__message signin__message--inline">
+              Incorrect Password. The password you entered is incorrect. Please try again.
+            </div>
+          }
+          @if (showIncorrectPassword()) {
+            <div class="signin__message">
+              <img
+                alt="Warning"
+                [src]="SVG.error"
+                class="signin__message-icon"
+              />
+              Incorrect email or password. Please try again.
+            </div>
+          }
+        </div>
+      </div>
+      <div class="signin__buttons">
+        <mdcr-button
+          [label]="'Back to Homepage'"
+          [styleClass]="BUTTON_STYLES.outlined + ' ' + BUTTON_STYLES.large"
+          (buttonClick)="goToHomepage()"
+        />
+        <mdcr-button
+          [label]="'Sign In'"
+          [styleClass]="BUTTON_STYLES.filled + ' ' + BUTTON_STYLES.large"
+          [disabled]="signinForm.invalid"
+          [type]="'submit'"
+        />
+      </div>
+    </form>
+  </div>
+  <div class="signin__forgot">
+    <a
+      href="/recover"
+      class="signin__forgot-link"
+      (click)="goToRecoverPage()"
+    >
+      Forgot password?
+    </a>
+  </div>
+  <div class="signin__footer-group">
+    <div class="signin__signup">
+      <span class="signin__signup-text">New here?</span>
+      <a
+        routerLink="/sign-up"
+        class="signin__signup-link"
+        >Sign Up</a
+      >
+    </div>
+    <div class="signin__copyright">© 2025 MedCare Pvt. Ltd. All rights reserved.</div>
+  </div>
+</div>
+@if (showSessionTimeoutModal()) {
+  <mdcr-session-timeout-popup
+    (extendSession)="onExtendSession()"
+    (cancelSession)="onCancelSession()"
+  />
+}

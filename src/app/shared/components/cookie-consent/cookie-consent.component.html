@@ -1,0 +1,61 @@
+@if (showModal()) {
+  <div class="cookie-banner">
+    <span
+      class="cookie-banner__close-btn"
+      (click)="closeModal()"
+      (keyup.enter)="closeModal()"
+      (keyup.space)="closeModal()"
+      tabindex="0"
+      role="button"
+      aria-label="Close cookie banner"
+    >
+      <img
+        alt="Close"
+        [src]="SVG.closeGrey"
+      />
+    </span>
+
+    <img
+      class="cookie-banner__icon"
+      alt="Cookie"
+      [src]="SVG.cookie"
+    />
+
+    <div class="cookie-banner__title">Cookies Policy</div>
+
+    <div class="cookie-banner__text">
+      We use cookies to personalize content, analyze traffic, and enhance your experience. By continuing to use our
+      site, you agree to our
+      <a
+        href="#"
+        class="cookie-banner__link"
+        >cookie policy</a
+      >.
+    </div>
+
+    <div class="cookie-banner__link-container">
+      <a
+        href="#"
+        class="cookie-banner__link"
+        >cookie policy</a
+      >.
+    </div>
+
+    <div class="cookie-banner__button-group">
+      <button
+        class="btn btn--primary"
+        (click)="doAllowCookies('accepted')"
+        type="button"
+      >
+        Accept All
+      </button>
+      <button
+        class="btn btn--outline"
+        (click)="doAllowCookies('rejected')"
+        type="button"
+      >
+        Reject All
+      </button>
+    </div>
+  </div>
+}

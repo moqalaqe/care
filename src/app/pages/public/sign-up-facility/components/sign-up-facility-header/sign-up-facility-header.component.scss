@@ -1,0 +1,33 @@
+@use 'ui-kit-vars';
+@use 'ui-kit-typography';
+@use 'media-breakpoints' as breakpoints;
+
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+
+  @include breakpoints.sm {
+    gap: 8px;
+    margin-bottom: 42px;
+  }
+
+  &__logo {
+    width: 32px;
+    height: 32px;
+    padding: 6px 4px;
+    border-radius: 8px;
+    background: var(--bg-accent-dark-blue);
+
+    @include breakpoints.sm {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  &__text {
+    @extend %headline-logo-2; 
+    text-align: center;
+  }
+}

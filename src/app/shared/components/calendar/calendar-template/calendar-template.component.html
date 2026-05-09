@@ -1,0 +1,13 @@
+<div class="calendar-grid">
+  @for (day of WEEK_DAYS; track $index) {
+    <mdcr-calendar-cell [day]="day" />
+  }
+  @for (day of days(); track $index) {
+    <mdcr-calendar-cell
+      [date]="day"
+      [startDate]="startDate()"
+      [endDate]="endDate()"
+      (dateSelected)="onCellSelect($event)"
+    />
+  }
+</div>

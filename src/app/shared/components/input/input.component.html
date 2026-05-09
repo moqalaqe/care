@@ -1,0 +1,45 @@
+<div class="container">
+  <input
+    [value]="value"
+    [class.invalid]="isInvalid()"
+    [name]="name()"
+    [type]="type() === INPUT_TYPES.PASSWORD ? (isPasswordVisible() ? INPUT_TYPES.TEXT : INPUT_TYPES.PASSWORD) : type()"
+    [placeholder]="placeholder()"
+    [id]="name()"
+    (blur)="onTouched()"
+    (input)="handleInput($event)"
+  />
+  <label
+    [class.invalid]="isInvalid()"
+    [for]="name()"
+  >
+    {{ label() }}
+  </label>
+  @if (type() !== INPUT_TYPES.PASSWORD && isInvalid()) {
+    <img
+      class="input-visible"
+      alt="error"
+      [src]="SVG.error"
+    />
+  }
+  @if (type() === INPUT_TYPES.PASSWORD && !isInvalid()) {
+    <button
+      type="button"
+      (click)="setPasswordVisibility()"
+    >
+      @if (isPasswordVisible()) {
+        <img
+          class="input-visible"
+          alt="hidePass"
+          [src]="SVG.eyeOff"
+        />
+      } @else {
+        <img
+          class="input-visible"
+          alt="showPass"
+          [src]="SVG.eye"
+        />
+      }
+    </button>
+  }
+</div>

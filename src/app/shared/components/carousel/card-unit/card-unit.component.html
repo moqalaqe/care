@@ -1,0 +1,45 @@
+@if (cliniciansContent()) {
+  <div class="doctor-container">
+    <img
+      class="doctor-img"
+      [src]="imageSrc()"
+      [alt]="'doctor-img'"
+    />
+
+    <div class="info">
+      <span class="info__language">{{ content() }}</span>
+
+      <div class="content">
+        <h3 class="content__name">{{ tag() }}</h3>
+        <p class="content__position">{{ cliniciansContent() }}</p>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div
+    class="card-container"
+    [class.card-container--active]="isActive()"
+  >
+    @if (imageSrc()) {
+      <img
+        class="image"
+        [src]="imageSrc()"
+        alt=""
+      />
+    }
+    <div class="text-container">
+      <p
+        class="text-container__tag"
+        [class.content--active]="isActive()"
+      >
+        {{ tag() }}
+      </p>
+      <div
+        class="text-container__content"
+        [class.content--active]="isActive()"
+      >
+        {{ content() }}
+      </div>
+    </div>
+  </div>
+}

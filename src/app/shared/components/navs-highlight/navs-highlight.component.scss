@@ -1,0 +1,141 @@
+@use 'ui-kit-typography';
+@use 'media-breakpoints' as breakpoints;
+
+.nav {
+  min-width: 250px;
+  display: flex;
+  position: sticky;
+  top: 170px;
+  height: fit-content;
+
+  @include breakpoints.xl {
+    top: 70px;
+  }
+
+  @include breakpoints.sm {
+    display: none;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    display: inline-block;
+    left: -24px;
+    width: 4px;
+    height: 100%;
+    border-radius: 100px;
+    background-color: var(--stroke-secondary-new-200);
+  }
+
+  &__list {
+    list-style: none;
+  }
+}
+
+.item {
+  width: fit-content;
+  display: flex;
+  padding: 8px 24px;
+  @extend %text-subtitle-dark-blue;
+  color: var(--text-accent-blue);
+  cursor: pointer;
+
+  &--active {
+    position: relative;
+  }
+
+  &--active::before {
+    content: '';
+    position: absolute;
+    display: inline-block;
+    left: -24px;
+    width: 4px;
+    top: 0;
+    height: 100%;
+    border-radius: 100px;
+    background-color: var(--stroke-secondary-new);
+  }
+}
+
+.menu-container {
+  display: none;
+  width: 288px;
+  background-color: var(--bg-secondary);
+  border-radius: 6px;
+  overflow: hidden;
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  transform: translate(-50%, 0);
+  @media (max-width: 576px) {
+    display: block;
+  }
+}
+
+.menu-header {
+  background-color: var(--bg-secondary);
+  padding: 12px 16px 12px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  color: var(--bg-state-layer-hovered-grey);
+  user-select: none;
+  @extend %text-content;
+  transition: max-height 0.15s ease-out;
+}
+
+@keyframes fadeInDropdown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-header__arrow {
+  transition: transform 0.2s ease;
+    &--collapsed {
+        transform: rotate(180deg);
+      }
+}
+
+
+.menu-content {
+  background-color: var(--bg-primary);
+  overflow: hidden;
+  @extend %text-content;
+    animation-name: fadeInDropdown;
+      animation-duration: 0.2s;
+      animation-timing-function: ease-out;
+      animation-fill-mode: forwards;
+}
+.menu-header span {
+  padding-left: 30px;
+  color: var(--text-accent-dark-blue);
+}
+
+.menu-content__item {
+  padding: 10px 8px 10px 15px;
+  color: var(--text-gray);
+  @extend %text-content;
+  cursor: pointer;
+
+  &:first-child {
+      margin-top: 10px;
+  }
+
+  &:last-child {
+      border-bottom: none;
+      margin-bottom: 12px;
+  }
+
+  &:hover {
+      background-color: var(--bg-accent-light-blue);
+      color: var(--bg-dialog);
+  }
+}

@@ -1,0 +1,88 @@
+@use 'ui-kit-vars';
+@use 'ui-kit-typography';
+
+@font-face {
+  font-family: 'TT Rounds Neue Trial';
+  font-style: normal;
+  font-weight: 400;
+  src: url('/assets/fonts/TT Rounds Neue/TT Rounds Neue Trial Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'TT Rounds Neue Trial';
+  font-style: normal;
+  font-weight: 500;
+  src: url('/assets/fonts/TT Rounds Neue/TT Rounds Neue Trial Medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'TT Rounds Neue Trial';
+  font-style: normal;
+  font-weight: 600;
+  src: url('/assets/fonts/TT Rounds Neue/TT Rounds Neue Trial DemiBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'TT Runs Trial';
+  font-style: normal;
+  font-weight: 600;
+  src: url('/assets/fonts/TT Runs Trial/TT Runs Trial DemiBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'TT Runs Trial';
+  font-style: normal;
+  font-weight: 700;
+  src: url('/assets/fonts/TT Runs Trial/TT Runs Trial Bold.ttf') format('truetype');
+}
+
+html {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+body:has(.mdcr-dialog-host) {
+  overflow: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+
+.tooltip {
+  position: absolute;
+  max-width: 150px;
+  min-height: 24px;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 4px;
+  z-index: 100;
+  opacity: 0;
+
+  @extend %text-tooltip;
+
+  &--waiting {
+    background-color: var(--bg-accent-dark-blue);
+  }
+
+  &--submitted {
+    background-color: var(--text-muted);
+  }
+
+  &--show {
+    opacity: 1;
+  }
+
+  &--fade {
+    -webkit-transition: opacity 3000ms;
+    -moz-transition: opacity 3000ms;
+    -o-transition: opacity 3000ms;
+    transition: opacity 3000ms;
+  }
+}

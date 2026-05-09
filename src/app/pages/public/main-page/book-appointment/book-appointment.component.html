@@ -1,0 +1,27 @@
+<div class="container">
+  <div class="container__info">
+    <hr />
+    <div class="info-block">
+      <h2 class="title">Book Your <span>First Appointment Now</span></h2>
+      <pre class="subtitle">
+        Sign up and schedule your visit in just a few clicks.
+        Quality care starts here.
+      </pre>
+    </div>
+  </div>
+
+  <div class="container__action-buttons">
+    <mdcr-button
+      routerLink="/sign-in"
+      [label]="'Sign In'"
+      [styleClass]="BUTTON_STYLES.outlined + ' ' + BUTTON_STYLES.large"
+      [buttonWidth]="isMobile ? '100%' : '230px'"
+    />
+    <mdcr-button
+      routerLink="/sign-up-facility"
+      [label]="'Create a Free Account'"
+      [styleClass]="BUTTON_STYLES.filled + ' ' + BUTTON_STYLES.large"
+      [buttonWidth]="isMobile ? '100%' : 'unset'"
+    />
+  </div>
+</div>

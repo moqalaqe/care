@@ -1,0 +1,22 @@
+<div
+  class="container"
+  [class.container--selection-stage]="stage() === 1"
+>
+  @if (stage() > 1) {
+    <mdcr-sign-up-facility-menu-link />
+  }
+
+  <mdcr-sign-up-facility-header />
+
+  @if (stage() > 1 || (!isDesktop && stage() === 1)) {
+    <mdcr-sign-up-facility-progress-bar [stage]="stage()" />
+  }
+
+  <mdcr-sign-up-facility-forms
+    [stage]="stage()"
+    (continueOutput)="incrementStage()"
+    (backOutput)="decrementStage()"
+  />
+
+  <mdcr-sign-up-footer />
+</div>

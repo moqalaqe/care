@@ -1,0 +1,63 @@
+@use 'ui-kit-vars';
+@use 'ui-kit-typography';
+
+.filter {
+    position: relative;
+    border: 1px solid var(--stroke-primary);
+    border-radius: 6px;
+    padding: 6px;
+    cursor: pointer;
+    @extend %text-16-muted;
+    z-index: 1;
+    
+    &.active{
+        border: 1px solid var(--bg-accent-dark-blue);
+        p {
+          @extend %text-subtitle-dark-blue;
+          font-weight: 500;
+        }
+    }
+
+    &.selected {
+      background-color: var(--bg-accent-blue);
+      border: 1px solid var(--bg-accent-blue);
+      p{
+        color: white;
+      }
+    }
+
+    &__placeholder{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        p{
+            margin-right: 10px;
+        }
+    }
+
+    &__dropdown{
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        top: 40px;
+        left: 0;
+        background: var(--bg-primary);
+        border: 1px solid var(--stroke-secondary-new-200);
+        box-shadow: var(--dropdown-shadow);
+        border-radius: 4px;
+
+        label{
+            min-width: 150px;
+            padding: 14px;
+            &:hover{
+              background-color: var(--bg-accent-light-blue);
+              cursor: pointer;
+            }
+        }
+
+        input {
+            margin-right: 10px;
+        }
+    }
+}

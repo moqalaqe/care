@@ -1,0 +1,15 @@
+@use 'ui-kit-vars';
+@use 'ui-kit-typography';
+
+.facility-list{
+  &__title {
+    @extend %subtitle-primary;
+    color: var(--text-body-primary);
+  }
+
+  &__filters {
+    display: block;
+    margin: 30px 0;
+  }
+    
+}

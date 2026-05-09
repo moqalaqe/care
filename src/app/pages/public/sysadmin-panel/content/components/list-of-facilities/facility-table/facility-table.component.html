@@ -1,0 +1,43 @@
+<div class="table">
+  <div class="table__header">
+    <div>Healthcare Facility Name</div>
+    <div>Type</div>
+    <div>State, City</div>
+    <div>Street</div>
+    <div>Status</div>
+    <div>License Number</div>
+    <div>License Termination Date</div>
+    <div>Copy of License</div>
+    <div>Date Created</div>
+  </div>
+  @for (facility of facilityList(); let i = $index; track i; let odd = $odd) {
+    <div
+      class="table__rows"
+      [class.odd]="odd"
+    >
+      <div>{{ facility.facilityName }}</div>
+      <div>{{ facility.facilityType }}</div>
+      <div>{{ facility.state }}, {{ facility.city }}</div>
+      <div>{{ facility.street }}</div>
+      <div class="table__rows-status">
+        <p [class.inactive]="facility.status === 'Inactive'">{{ facility.status }}</p>
+      </div>
+      <div>{{ facility.licenseNumber }}</div>
+      <div class="table__rows-termination">
+        <p>{{ facility.licenseEndDate }}</p>
+        <p>Term expired</p>
+      </div>
+      <div class="table__rows-license">&#64; View</div>
+      <div>{{ facility.createdAt }}</div>
+    </div>
+  } @empty {
+    <div class="table__notfound">
+      <img
+        [src]="SVG.magnifyingGlass"
+        alt="No Healthcare facilities found"
+      />
+      <h3>No Healthcare facilities found</h3>
+      <p>Try changing your search terms and filters, or view all available facilities</p>
+    </div>
+  }
+</div>

@@ -1,0 +1,104 @@
+@use 'ui-kit-typography';
+@use 'ui-kit-vars';
+
+:host {
+  position: absolute;
+  top: 52px;
+  right: 0;
+}
+
+.calendar {
+  display: flex;
+  padding: 24px 32px;
+  gap: 24px;
+  background: var(--bg-primary);
+  border-radius: 24px;
+  box-shadow: var(--calendar-shadow);
+  cursor: default;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+
+  &--open {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  &__right {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__fast-ranges {
+    display: flex;
+    padding: 4px 16px 4px 0;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    align-self: stretch;
+    border-right: 1px solid var(--stroke-secondary);
+    cursor: pointer;
+    @extend %calendar-fast-range;
+  }
+
+  &__fast-ranges-item {
+    cursor: pointer;
+
+    &--selected {
+      @extend %text-bold;
+    }
+  }
+
+  &__selected-range {
+    display: flex;
+    padding: 8px 12px;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--bg-selected-range);
+    background: var(--bg-primary);
+  }
+
+  &__selected-range-date {
+    @extend %text-label;
+    flex: 1;
+  }
+
+  &__selected-range-without-date {
+    @extend %text-14-muted;
+    flex: 1;
+  }
+
+  &__close-circle-icon,
+  &__icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  &__close-circle-icon {
+    cursor: pointer;
+  }
+
+  &__icon {
+    opacity: 0.8;
+  }
+
+  &__content {
+    display: flex;
+    padding: 12px;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    align-self: stretch;
+  }
+}

@@ -1,0 +1,51 @@
+@use 'ui-kit-typography';
+@use 'ui-kit-vars';
+
+.calendar-day {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  padding: 10px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  @extend %text-calendar;
+
+  &--header {
+    @extend %text-calendar-week;
+    cursor: default;
+  }
+
+  &--other-month {
+    color: var(--text-calendar-other-month);
+  }
+
+  &--single-selected {
+    border-radius: 8px;
+    background: var(--bg-accent-blue);
+    color: var(--text-body-secondary);
+  }
+
+  &--range-start-date {
+    border-radius: 8px 0 0 8px;
+    background: var(--bg-start-date);
+    color: var(--text-body-secondary);
+  }
+
+  &--range-end-date {
+    border-radius: 0 8px 8px 0;
+    background: var(--text-accent-blue);
+    color: var(--text-body-secondary);
+  }
+
+  &--in-range {
+    background: var(--bg-range-date);
+    color: var(--bg-light-blue);
+  }
+
+  &:hover:not(&--single-selected):not(&--range-start-date):not(&--range-end-date):not(&--in-range) {
+    background: var(--bg-secondary);
+    border-radius: 8px;
+  }
+}

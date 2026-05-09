@@ -1,0 +1,93 @@
+@use 'ui-kit-vars';
+@use 'ui-kit-typography';
+
+.sysadmin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  padding: 12px 36px 12px 24px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--stroke-secondary-new-200);
+  position: relative;
+
+  &__welcome-text {
+    @extend %text-subtitle;
+    color: var(--text-body-primary);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__role {
+    color: var(--text-accent-dark-blue);
+    font-weight: 600;
+  }
+
+  &__profile {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  &__avatar-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--bg-accent-light-blue);
+    object-fit: cover;
+  }
+
+  &__chevron {
+    width: 36px;
+    height: 20px;
+    cursor: pointer;
+    
+    &.open {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__dropdown {
+    position: absolute;
+    right: 220px;
+    top: 76px;
+    width: 245px;
+    background: var(--bg-primary);
+    border: 1px solid var(--stroke-secondary-new-200);
+    border-radius: 8px;
+    padding: 8px 0;
+    box-shadow: var(--dropdown-shadow);
+
+    display: flex;;
+    flex-direction: column;
+ 
+    a {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 8px 16px;
+      @extend %text-content;
+      cursor: pointer;
+
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+
+      &:hover {
+        background: var(--bg-secondary);
+      }
+    }
+  }
+
+  mdcr-button {
+    background-color: var(--bg-secondary);
+  }
+}

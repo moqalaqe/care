@@ -1,0 +1,94 @@
+@if (doctorProfile()) {
+  <section class="hero">
+    <div class="hero__inner container">
+      <mdcr-button
+        class="hero__back"
+        [styleClass]="BUTTON_STYLES.outlined"
+        [iconPath]="'assets/svg/left-2.svg'"
+        [iconAlt]="''"
+        [label]="'Back to Our Clinicians'"
+        (buttonClick)="backToList()"
+      />
+
+      <div class="hero__title">
+        <h1 class="name">{{ fullName() }}</h1>
+        <div class="position">{{ position() }}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content container">
+    <div class="grid">
+      <img
+        class="photo"
+        [src]="photo()"
+        [attr.alt]="fullName()"
+        (error)="onImgError($event)"
+      />
+
+      <div class="info">
+        @if (languages().length) {
+          <section class="block">
+            <div class="block__title">
+              <img
+                class="block__title-icon"
+                src="assets/svg/website-icon.svg"
+                alt=""
+              />
+              <h3 class="block__title-text">Language</h3>
+            </div>
+            <ul class="bullets">
+              @for (language of languages(); track language) {
+                <li class="bullets__item">{{ language }}</li>
+              }
+            </ul>
+          </section>
+        }
+
+        @if (educationLines().length) {
+          <section class="block">
+            <div class="block__title">
+              <img
+                class="block__title-icon"
+                src="assets/svg/education-icon.svg"
+                alt=""
+              />
+              <h3 class="block__title-text">Education</h3>
+            </div>
+            <ul class="bullets">
+              @for (line of educationLines(); track line) {
+                <li class="bullets__item">{{ line }}</li>
+              }
+            </ul>
+          </section>
+        }
+
+        @if (qualificationLines().length) {
+          <section class="block">
+            <div class="block__title">
+              <img
+                class="block__title-icon"
+                src="assets/svg/award-icon.svg"
+                alt=""
+              />
+              <h3 class="block__title-text">Qualification</h3>
+            </div>
+            <ul class="bullets">
+              @for (line of qualificationLines(); track line) {
+                <li class="bullets__item">{{ line }}</li>
+              }
+            </ul>
+          </section>
+        }
+      </div>
+    </div>
+
+    @if (biographyParagraphs().length) {
+      <section class="bio">
+        @for (paragraph of biographyParagraphs(); track paragraph) {
+          <p class="bio__paragraph">{{ paragraph }}</p>
+        }
+      </section>
+    }
+  </section>
+}

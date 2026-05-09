@@ -1,0 +1,143 @@
+@use 'ui-kit-typography';
+
+.single-select {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  height: 40px;
+  background: var(--single-select-bg-color);
+  border-radius: 8px;
+
+  &.opened {
+    .chevron {
+      transform: rotate(180deg);
+    }
+
+    .label {
+      @extend %text-subtitle-dark-blue;
+    }
+  }
+}
+
+.trigger {
+  width: 100%;
+  height: var(--single-select-height, 40px);
+  padding: var(--single-select-padding, 8px 44px 8px 16px);
+  border: 1px solid var(--stroke-primary);
+  border-radius: 8px;
+  background: var(--single-select-bg-color, --ss-bg);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus {
+    border-color: var(--bg-accent-dark-blue);
+  }
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.key {
+  @extend %text-subtitle-dark-blue;
+}
+
+.key.placeholder {
+  @extend %text-subtitle-muted;
+  font-family: var(--single-select-font-family, 'TT Rounds Neue Trial');
+  font-style: var(--single-select-font-style, normal);
+  font-weight: var(--single-select-font-weight, 600);
+  font-size: var(--single-select-font-size, 16px);
+  line-height: var(--single-select-line-height, normal);
+  color: var(--single-select-font-color, var(--text-muted));
+}
+
+.value {
+  @extend %text-16-muted;
+}
+
+.chevron {
+  position: absolute;
+  right: 12px;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  transition: transform .2s ease;
+}
+
+.single-select.closed.has-value .trigger {
+  background: var(--bg-accent-blue);
+  border-color: var(--bg-accent-blue);
+  color: var(--text-body-secondary);
+}
+
+.single-select.closed.has-value .key,
+.single-select.closed.has-value .value {
+  @extend %text-bold-white;
+}
+
+.single-select.closed.has-value .chevron {
+  display: none;
+}
+
+.clear-button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.clear-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.panel {
+  position: absolute;
+  z-index: 1000;
+  margin-top: 8px;
+  width: 100%;
+  overflow: auto;
+  padding: 8px 0 12px;
+  border-radius: 4px;
+  background: var(--bg-primary);
+  box-shadow: var(--card-shadow-2);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--bg-state-layer-hovered-grey);
+  }
+
+  &.selected {
+    background: var(--bg-accent-light-blue);
+  }
+}
+
+.text {
+  @extend %text-16-muted;
+}

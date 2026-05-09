@@ -1,0 +1,105 @@
+@use 'ui-kit-vars';
+@use 'ui-kit-typography';
+@use 'media-breakpoints' as breakpoints;
+
+.container {
+  min-width: 553px;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 16px;
+
+  @include breakpoints.md {
+    min-width: unset;
+  }
+
+  &__content {
+    display: flex;
+    gap: 12px;
+  }
+}
+
+.divider {
+  width: 4px;
+  border-radius: 25px;
+
+  &--error {
+    background-color: var(--stroke-error);
+  }
+
+  &--warning {
+    background-color: var(--stroke-warning);
+  }
+
+  &--success {
+    background-color: var(--stroke-success);
+  }
+
+  &--info {
+    background-color: var(--stroke-accent);
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.text__message {
+  & {
+    @extend %text-18-muted;
+    white-space: pre-wrap;
+    max-width: 505px;
+  }
+
+  @include breakpoints.md {
+    white-space: normal;
+    padding-right: 30px
+  }
+}
+
+.title {
+  @extend %subtitle-gray;
+
+  @include breakpoints.md {
+    font-size: 20px;
+    padding-right: 30px;
+  }
+
+  &--error {
+    color: var(--text-error);
+  }
+
+  &--warning {
+    color: var(--text-warning);
+  }
+
+  &--success {
+    color: var(--text-success);
+  }
+
+  &--info {
+    color: var(--text-body-primary);
+  }
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+
+  @include breakpoints.md {
+    gap: 12px;
+    flex-direction: column;
+  }
+
+  &--centralized {
+    justify-content: center;
+  }
+
+  mdcr-button {
+    flex: 1;
+    max-width: 100%;
+  }
+}

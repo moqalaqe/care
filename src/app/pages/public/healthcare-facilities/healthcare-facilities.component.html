@@ -1,0 +1,24 @@
+<section class="facilities">
+  @if (facilityWithPicture()) {
+    <mdcr-billboard
+      [title]="facilityWithPicture().facilityName"
+      [subtitle]="facilityWithPicture().facilityType"
+      [buttonMessage]="'Back to All Healthcare Facilities'"
+    />
+    <mdcr-healthcare-facility-card [facilityWithPicture]="facilityWithPicture()" />
+  }
+
+  <div class="facilities__clinicians">
+    <div class="facilities__clinicians-header">
+      <h2 class="facilities__clinicians-title">Meet our Clinicians</h2>
+      <p class="facilities__clinicians-link">View all</p>
+    </div>
+    <mdcr-carousel
+      [unitsContent]="cardsCarouselContent()"
+      [unitType]="UNIT_STYLES.card"
+      [autoPlayDelay]="15000"
+      [unitWidth]="304"
+      [wrapperWidth]="windowWidth()"
+    />
+  </div>
+</section>

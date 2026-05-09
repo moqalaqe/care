@@ -1,0 +1,105 @@
+@use 'ui-kit-typography';
+@use 'media-breakpoints' as breakpoints;
+
+.container {
+  display: flex;
+  box-sizing: border-box;
+  padding: 40px 64px 32px 64px;
+  flex-direction: column;
+  gap: 40px;
+  background-color: var(--bg-primary);
+  position: relative;
+
+  @include breakpoints.sm {
+    padding: 110px 32px 32px 0px;
+    margin: 0 -25px;
+  }
+
+  &::after {
+    content: '';
+    background: var(--stroke-secondary-new-200);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    width: calc(100% - 102px);
+    margin: 0 62px 0px 40px;
+  }
+
+  &__main {
+    display: flex;
+    gap: 40px;
+    flex-wrap: nowrap;
+  }
+
+  &__sections {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__header {
+    @extend %subtitle-primary;
+    color: var(--bg-accent-dark-blue);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+.info-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  h4 {
+    @extend %subtitle-2-muted;
+  }
+
+  p {
+    @extend %text-18-muted;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-sizing: border-box;
+    padding-left: 25px;
+  }
+}
+
+li {
+  @extend %text-18-muted;
+  list-style: none;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    height: 3.6px;
+    width: 3.6px;
+    left: -17px;
+    top: 11px;
+    background-color: var(--text-muted);
+    border-radius: 100px;
+  }
+}
+
+.list--alpha {
+  li {
+    list-style: lower-alpha;
+  }
+  li::before {
+    display: none;
+  }
+}

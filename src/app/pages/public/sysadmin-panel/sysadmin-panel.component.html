@@ -1,0 +1,16 @@
+@if (isLoaded()) {
+  <div class="sysadmin-panel">
+    <mdcr-sysadmin-sidebar class="sysadmin-panel__sidebar" />
+    <div class="sysadmin-panel__main-area">
+      <mdcr-sysadmin-header
+        class="sysadmin-panel__header"
+        [dashboard]="dashboard()"
+        [avatarUrl]="avatarUrl()"
+      />
+      <mdcr-sysadmin-content
+        class="sysadmin-panel__content"
+        [kpis]="dashboard().kpis"
+      />
+    </div>
+  </div>
+}

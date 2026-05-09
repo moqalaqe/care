@@ -1,0 +1,43 @@
+<div
+  class="filter"
+  role="button"
+  tabindex="0"
+  (click)="handleToggle()"
+  [class.active]="isDropDownOpened() || hasSelectedOptions()"
+  [class.selected]="hasSelectedOptions()"
+>
+  <div class="filter__placeholder">
+    <p>{{ label() }}</p>
+    @if (hasSelectedOptions()) {
+      <img
+        [src]="SVG.closeWhite"
+        (click)="clearSelectedOptions(); $event.stopPropagation()"
+        tabindex="0"
+        role="button"
+        alt=""
+      />
+    } @else {
+      <img
+        [src]="SVG.arrowDown"
+        alt=""
+      />
+    }
+  </div>
+  @if (isDropDownOpened()) {
+    <div class="filter__dropdown">
+      <label
+        *ngFor="let option of options()"
+        (click)="$event.stopPropagation()"
+        tabindex="0"
+        role="button"
+      >
+        <input
+          type="checkbox"
+          [checked]="selectedOptions().includes(option)"
+          (change)="selectOption(option)"
+        />
+        <span>{{ option }}</span>
+      </label>
+    </div>
+  }
+</div>

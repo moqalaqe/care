@@ -1,0 +1,98 @@
+@use 'ui-kit-vars';
+@use 'ui-kit-typography';
+
+:host {
+  --unit-width: unset;
+}
+.doctor-container {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  border-radius: 8px;
+  box-shadow: var(--card-shadow-2);
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+
+  .doctor-img {
+    overflow: hidden;
+    border-radius: 8px 8px 0 0;
+    width: 304px;
+    height: 327px;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .info {
+    display: flex;
+    flex-direction: column;
+    padding: 24px 8px;
+    align-self: stretch;
+    gap: 12px;
+
+    &__language {
+      @extend %text-16-muted;
+    }
+  }
+
+  .content {
+    &__name {
+      font-size: 24px;
+      margin-bottom: 4px;
+
+      @extend %title-main-dark-blue;
+    }
+
+    &__position {
+      @extend %subtitle-primary;
+    }
+  }
+}
+
+.card-container {
+  display: flex;
+  width: var(--unit-width);
+  height: 344px;
+  min-height: 344px;
+  padding: 16px;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid var(--stroke-secondary-new-200);
+  gap: 24px;
+
+  &--active {
+    background: var(--bg-primary);
+    box-shadow: var(--card-shadow);
+  }
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 242px;
+}
+
+.text-container {
+  @extend %text-18-muted;
+  height: 46px;
+  gap: 4px;
+  display: flex;
+  flex-direction: column;
+
+  &__tag {
+    line-height: 25px;
+  }
+
+  &__content {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    font-size: 12px;
+    height: 25px;
+    line-height: 17px;
+  }
+}
+
+.content.content--active {
+  @extend %text-18-primary;
+}

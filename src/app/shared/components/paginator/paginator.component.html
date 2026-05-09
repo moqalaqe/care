@@ -1,0 +1,24 @@
+<div
+  class="paginator"
+  [ngStyle]="paginatorStyle()"
+>
+  <span class="paginator__pager">Page {{ page() }} of {{ totalPages() }}</span>
+
+  <div class="paginator__buttons">
+    <mdcr-button
+      [label]="'Previous'"
+      [disabled]="!canPrev()"
+      (buttonClick)="prev()"
+      [styleClass]="BUTTON_STYLES.outlined + ' ' + BUTTON_STYLES.medium"
+      [buttonWidth]="'160px'"
+    />
+
+    <mdcr-button
+      [label]="'Next'"
+      [disabled]="!canNext()"
+      (buttonClick)="next()"
+      [styleClass]="BUTTON_STYLES.outlined + ' ' + BUTTON_STYLES.medium"
+      [buttonWidth]="'160px'"
+    />
+  </div>
+</div>

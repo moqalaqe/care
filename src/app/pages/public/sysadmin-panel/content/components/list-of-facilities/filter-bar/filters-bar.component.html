@@ -1,0 +1,40 @@
+<div class="filters-bar">
+  <div class="filters-bar__options">
+    <div class="filters-bar__search">
+      <input
+        type="text"
+        placeholder="Type facility name"
+        [ngModel]="searchTerm()"
+        (ngModelChange)="searchTerm.set($event)"
+      />
+      <img
+        [src]="SVG.searchWhite"
+        alt="search"
+      />
+    </div>
+
+    <mdcr-filter-dropdown
+      [label]="typeFilterPlaceholder()"
+      [options]="filters.typeFilterOptions"
+      [clearFilters]="isFiltersClear()"
+      (onOptionSelect)="handleTypeSelection($event)"
+    />
+
+    <mdcr-filter-dropdown
+      [label]="statusFilterPlaceholder()"
+      [options]="filters.statusFilterOptions"
+      [clearFilters]="isFiltersClear()"
+      (onOptionSelect)="handleStatusSelection($event)"
+    />
+
+    @if (this.isClearAllVisible()) {
+      <button (click)="handleClearFilters()">Clear all</button>
+    }
+  </div>
+  <div class="filters-bar__swap">
+    <img
+      [src]="SVG.swap"
+      alt="swap"
+    />
+  </div>
+</div>

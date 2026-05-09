@@ -1,0 +1,50 @@
+.app-container {
+  display: block;
+  height: 100%;
+  background:
+    radial-gradient(100% 100% at var(--bg-gradient-1-x-position) var(--bg-gradient-1-y-position),
+      var(--bg-gradient-color-1),
+      transparent),
+    radial-gradient(100% 100% at var(--bg-gradient-2-x-position) var(--bg-gradient-2-y-position),
+      var(--bg-gradient-color-2),
+      transparent),
+    radial-gradient(100% 100% at 52% 47%, var(--bg-gradient-color-3), transparent), var(--bg-gradient-color-4);
+  animation-name: body-gradient;
+  animation-iteration-count: infinite;
+  animation-duration: 12s;
+  transition-timing-function: ease-in;
+}
+
+@keyframes body-gradient {
+  50% {
+    --bg-gradient-1-x-position: 16.718750000000004%;
+    --bg-gradient-1-y-position: 83.1640625%;
+    --bg-gradient-2-x-position: 86.2890625%;
+    --bg-gradient-2-y-position: 14.882812499999998%;
+  }
+}
+
+@property --bg-gradient-1-x-position {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 89.7265625%;
+}
+
+@property --bg-gradient-1-y-position {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 10.468750000000004%;
+}
+
+@property --bg-gradient-2-x-position {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 15.546875000000004%;
+}
+
+@property --bg-gradient-2-y-position {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 85.234375%;
+
+}

@@ -1,0 +1,17 @@
+@if (isOpened()) {
+  <nav
+    class="dropdown-menu"
+    [class.dropdown-menu--open]="isOpened()"
+  >
+    @for (option of FILTER_DROPDOWN_OPTIONS; track $index) {
+      <div
+        class="dropdown-menu__option"
+        (click)="selectRange(option)"
+        (keydown.enter)="selectRange(option)"
+        tabindex="0"
+      >
+        {{ option }}
+      </div>
+    }
+  </nav>
+}

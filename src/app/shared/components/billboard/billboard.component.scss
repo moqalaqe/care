@@ -1,0 +1,62 @@
+@use 'ui-kit-typography';
+@use 'media-breakpoints' as breakpoints;
+
+.container {
+  display: flex;
+  box-sizing: border-box;
+  padding: 32px 64px 40px;
+  flex-direction: column;
+  gap: 32px;
+
+  @include breakpoints.sm {
+    align-items: left;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  &__main {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+  }
+
+  .updated-time {
+    @extend %text-14-muted;
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+
+  h4 {
+    @extend %title;
+  }
+
+  p {
+    @extend %subtitle-primary;
+  }
+}
+
+@media (max-width: 576px) {
+  .container__header mdcr-button:first-child {
+    display: none;
+  }
+
+  .container__header mdcr-button:last-child {
+    display: block;
+    margin-left: -40px;
+  }
+}
+
+@media (min-width: 576px) {
+  .container__header mdcr-button:last-child {
+    display: none;
+  }
+}

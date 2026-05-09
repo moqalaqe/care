@@ -1,0 +1,16 @@
+@if (doctors().length) {
+  <div class="doctor-grid">
+    @for (doctor of pagedDoctors(); track doctor.id) {
+      <mdcr-doctor-card [doctor]="doctor" />
+    }
+  </div>
+
+  @if (doctors().length > pageSize()) {
+    <mdcr-paginator
+      [page]="page()"
+      [pageSize]="pageSize()"
+      [totalItems]="doctors().length"
+      (pageChange)="onPageChange($event)"
+    />
+  }
+}

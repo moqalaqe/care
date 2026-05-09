@@ -1,0 +1,41 @@
+<div
+  class="limit-popup"
+  (click)="onOverlayClick($event)"
+  (keydown.escape)="onCancel()"
+  tabindex="0"
+>
+  <div class="limit-popup__box">
+    <div class="limit-popup__content">
+      <div class="popup-header">
+        <h3 class="popup-header__title">Too Many Attempts</h3>
+        <mdcr-button
+          (click)="onCancel()"
+          aria-label="Close"
+          [iconPath]="SVG.closeGrey"
+          [iconAlt]="'Close'"
+          [styleClass]="BUTTON_STYLES.icon"
+        />
+      </div>
+
+      <p class="limit-popup__text">
+        Sorry, you have exhausted {{ MAX_ATTEMPTS }} attempts to enter account.<br />
+        Please, take another try in {{ WAIT_TIME_MINUTES }} min.
+      </p>
+    </div>
+
+    <div class="limit-popup__actions">
+      <button
+        class="btn btn--secondary"
+        (click)="onContactSupport()"
+      >
+        Contact Support
+      </button>
+      <button
+        class="btn btn--primary"
+        (click)="onCancel()"
+      >
+        Come Back in {{ WAIT_TIME_MINUTES }} min
+      </button>
+    </div>
+  </div>
+</div>

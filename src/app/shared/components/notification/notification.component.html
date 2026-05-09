@@ -1,0 +1,35 @@
+<div class="container">
+  <div class="container__content">
+    <div [class]="`divider divider--${configData.mode}`"></div>
+    <div class="text">
+      <p [class]="`title title--${configData.mode}`">{{ configData.title }}</p>
+      <p class="text__message">{{ configData.message }}</p>
+    </div>
+  </div>
+  <div
+    class="action-buttons"
+    [class.action-buttons--centralized]="!configData.canUserDecide"
+  >
+    @if (configData.canUserDecide) {
+      <mdcr-button
+        data-btn="notification-cancel"
+        [label]="'Cancel'"
+        [styleClass]="BUTTON_STYLES.neutralOutlined + ' ' + BUTTON_STYLES.medium"
+        [buttonWidth]="'100%'"
+        (buttonClick)="onCancel()"
+      />
+    }
+    <mdcr-button
+      data-btn="notification-submit"
+      [label]="configData.submitMessage"
+      [styleClass]="
+        (configData.mode === NotificationMode.ERROR ? BUTTON_STYLES.errorFilled : BUTTON_STYLES.neutralFilled) +
+        ' ' +
+        BUTTON_STYLES.medium
+      "
+      [buttonWidth]="'100%'"
+      [type]="'submit'"
+      (buttonClick)="onSubmit()"
+    />
+  </div>
+</div>

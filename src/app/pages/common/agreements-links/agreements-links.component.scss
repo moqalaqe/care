@@ -1,0 +1,36 @@
+@use 'ui-kit-typography';
+@use 'media-breakpoints' as breakpoints;
+
+.container {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  align-self: stretch;
+
+  @include breakpoints.sm {
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+}
+
+.copyright {
+  @extend %text-14-muted;
+
+  &--link {
+    text-decoration: none;
+  }
+}
+
+.links-container {
+  display: flex;
+  gap: 40px;
+
+  @include breakpoints.sm {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+.hide {
+  display: none;
+}

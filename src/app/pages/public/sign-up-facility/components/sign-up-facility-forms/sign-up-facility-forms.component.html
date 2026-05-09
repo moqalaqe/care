@@ -1,0 +1,494 @@
+@switch (stage()) {
+  @case (1) {
+    <div class="role-selection">
+      <button
+        type="button"
+        class="role-selection__option"
+        [class.role-selection__option--selected]="selectedRole() === Role.PATIENT"
+        (click)="selectRole(Role.PATIENT)"
+        (keyup.enter)="selectRole(Role.PATIENT)"
+        [attr.aria-pressed]="selectedRole() === Role.PATIENT"
+        tabindex="0"
+      >
+        <img
+          alt="patient icon"
+          [src]="selectedRole() === Role.PATIENT ? SVG.signupPatientSelected : SVG.signupPatient"
+        />
+        <div class="role-selection__option-text">
+          <p class="role-selection__option-text-header">I'm a Patient</p>
+          <span class="role-selection__option-text-features"
+            >Book appointments, view results, and track your health</span
+          >
+        </div>
+      </button>
+
+      <button
+        type="button"
+        class="role-selection__option"
+        [class.role-selection__option--selected]="selectedRole() === Role.FACILITY"
+        (click)="selectRole(Role.FACILITY)"
+        (keyup.enter)="selectRole(Role.FACILITY)"
+        [attr.aria-pressed]="selectedRole() === Role.FACILITY"
+        tabindex="0"
+      >
+        <img
+          alt="facility icon"
+          [src]="selectedRole() === Role.FACILITY ? SVG.signupFacilitySelected : SVG.signupFacility"
+        />
+        <div class="role-selection__option-text">
+          @if (isDesktop) {
+            <p class="role-selection__option-text-header">I'm a Head of Healthcare Facility</p>
+          } @else {
+            <p class="role-selection__option-text-header">I'm a Head of Facility</p>
+          }
+          <span class="role-selection__option-text-features"
+            >Manage your clinic, oversee staff, coordinate patient care</span
+          >
+        </div>
+      </button>
+
+      <div class="role-selection__nav-buttons">
+        <mdcr-button
+          label="Back to Main Page"
+          [styleClass]="BUTTON_STYLES.outlined + ' ' + BUTTON_STYLES.large"
+          [buttonWidth]="isDesktop ? '308px' : '100%'"
+          (buttonClick)="backToMainPage()"
+        />
+        <mdcr-button
+          label="Continue"
+          [styleClass]="BUTTON_STYLES.filled + ' ' + BUTTON_STYLES.large"
+          [buttonWidth]="isDesktop ? '308px' : '100%'"
+          [disabled]="!selectedRole()"
+          (buttonClick)="nextStep()"
+        />
+      </div>
+    </div>
+  }
+
+  @case (2) {
+    <form
+      [formGroup]="formFacilityAddress"
+      class="forms"
+    >
+      <p class="forms__header">Healthcare Facility Address</p>
+
+      <div class="forms__input-wrapper">
+        <mdcr-option-select
+          formControlName="state"
+          placeholder="State"
+          [options]="STATES"
+          (valueChange)="onStateChange($event)"
+          [errors]="formFacilityAddress.get('state') | mdcrControlErrors"
+        />
+        @if (hasException(formFacilityAddress, 'state') && formFacilityAddress.get('state')?.touched) {
+          <span class="error-message">State must be selected</span>
+        }
+      </div>
+      <div class="forms__input-wrapper">
+        <mdcr-option-select
+          formControlName="city"
+          placeholder="City"
+          [options]="filteredCities"
+          (valueChange)="onCityChange($event)"
+          [isDisabled]="!selectedState()"
+          [errors]="formFacilityAddress.get('city') | mdcrControlErrors"
+        />
+        @if (hasException(formFacilityAddress, 'city') && formFacilityAddress.get('city')?.touched) {
+          <span class="error-message">City must be selected</span>
+        }
+      </div>
+      <div class="forms__input-wrapper">
+        <mdcr-input
+          label="Street"
+          name="street"
+          placeholder="Street"
+          [type]="INPUT_TYPES.TEXT"
+          [errors]="formFacilityAddress.get('street') | mdcrControlErrors"
+          formControlName="street"
+        />
+        @if (formFacilityAddress.get('street')?.hasError('required') && formFacilityAddress.get('street')?.touched) {
+          <span class="error-message">Street must not be empty</span>
+        }
+        @if (formFacilityAddress.get('street')?.hasError('pattern') && formFacilityAddress.get('street')?.touched) {
+          <span class="error-message">Invalid street format</span>
+        }
+      </div>
+    </form>
+
+    <form
+      [formGroup]="formFacilityDetails"
+      class="forms"
+    >
+      <p class="forms__header">Healthcare Facility Credentials</p>
+
+      <div class="forms__input-wrapper">
+        <mdcr-input
+          label="Type"
+          name="type"
+          placeholder="Type"
+          [type]="INPUT_TYPES.TEXT"
+          [errors]="formFacilityDetails.get('type') | mdcrControlErrors"
+          formControlName="type"
+        />
+        @if (formFacilityDetails.get('type')?.hasError('required') && formFacilityDetails.get('type')?.touched) {
+          <span class="error-message">Type must not be empty</span>
+        }
+        @if (formFacilityDetails.get('type')?.hasError('pattern') && formFacilityDetails.get('type')?.touched) {
+          <span class="error-message">Invalid type format</span>
+        }
+        @if (formFacilityDetails.get('type')?.hasError('minlength') && formFacilityDetails.get('type')?.touched) {
+          <span class="error-message"> Type must be at least 2 characters </span>
+        }
+        @if (formFacilityDetails.get('type')?.hasError('maxlength') && formFacilityDetails.get('type')?.touched) {
+          <span class="error-message"> Type must not exceed 50 characters </span>
+        }
+      </div>
+
+      <div class="forms__input-wrapper">
+        <mdcr-input
+          label="Name"
+          name="name"
+          placeholder="Name"
+          [type]="INPUT_TYPES.TEXT"
+          [errors]="formFacilityDetails.get('name') | mdcrControlErrors"
+          formControlName="name"
+        />
+        @if (formFacilityDetails.get('name')?.hasError('required') && formFacilityDetails.get('name')?.touched) {
+          <span class="error-message">Name must not be empty</span>
+        }
+        @if (formFacilityDetails.get('name')?.hasError('pattern') && formFacilityDetails.get('name')?.touched) {
+          <span class="error-message">Invalid name format</span>
+        }
+        @if (formFacilityDetails.get('name')?.hasError('minlength') && formFacilityDetails.get('name')?.touched) {
+          <span class="error-message"> Name must be at least 2 characters </span>
+        }
+
+        @if (formFacilityDetails.get('name')?.hasError('maxlength') && formFacilityDetails.get('name')?.touched) {
+          <span class="error-message"> Name must not exceed 50 characters </span>
+        }
+      </div>
+
+      <div class="forms__input-wrapper">
+        <mdcr-input
+          label="License Number"
+          name="licenseNumber"
+          placeholder="License Number"
+          [type]="INPUT_TYPES.TEXT"
+          [errors]="formFacilityDetails.get('licenseNumber') | mdcrControlErrors"
+          formControlName="licenseNumber"
+        />
+        @if (
+          formFacilityDetails.get('licenseNumber')?.hasError('required') &&
+          formFacilityDetails.get('licenseNumber')?.touched
+        ) {
+          <span class="error-message">License number must not be empty</span>
+        }
+        @if (
+          formFacilityDetails.get('licenseNumber')?.hasError('pattern') &&
+          formFacilityDetails.get('licenseNumber')?.touched
+        ) {
+          <span class="error-message">Invalid license number format</span>
+        }
+      </div>
+
+      <div class="forms__input-wrapper-group">
+        <div class="forms__input-wrapper">
+          <mdcr-input
+            label="Issue date"
+            name="issueDate"
+            placeholder="Issue date"
+            [type]="INPUT_TYPES.TEXT"
+            [errors]="formFacilityDetails.get('issueDate') | mdcrControlErrors"
+            formControlName="issueDate"
+          />
+          @if (
+            formFacilityDetails.get('issueDate')?.hasError('required') && formFacilityDetails.get('issueDate')?.touched
+          ) {
+            <span class="error-message">Issue data must not be empty</span>
+          }
+          @if (
+            formFacilityDetails.get('issueDate')?.hasError('pattern') && formFacilityDetails.get('issueDate')?.touched
+          ) {
+            <span class="error-message">Invalid issue date format</span>
+          }
+        </div>
+        <div class="forms__input-wrapper">
+          <mdcr-input
+            label="Expire date"
+            name="expireDate"
+            placeholder="Expire date"
+            [type]="INPUT_TYPES.TEXT"
+            [errors]="formFacilityDetails.get('expireDate') | mdcrControlErrors"
+            formControlName="expireDate"
+          />
+          @if (
+            formFacilityDetails.get('expireDate')?.hasError('required') &&
+            formFacilityDetails.get('expireDate')?.touched
+          ) {
+            <span class="error-message">Expire date must not be empty</span>
+          }
+          @if (
+            formFacilityDetails.get('expireDate')?.hasError('pattern') && formFacilityDetails.get('expireDate')?.touched
+          ) {
+            <span class="error-message">Invalid expire date format</span>
+          }
+        </div>
+      </div>
+
+      <div class="file-input">
+        <div class="file-input__container">
+          <label
+            for="file-upload-input"
+            class="file-input__label"
+          >
+            <img
+              alt="upload file icon"
+              [src]="SVG.fileInput"
+            />
+            <p class="file-input__label-text">Upload a Copy of Healthcare Facility License</p>
+            <p class="file-input__text">Supported formats: JPG, PNG, PDF up to 10MB</p>
+          </label>
+          <input
+            id="file-upload-input"
+            type="file"
+            accept=".jpg,.png,.pdf"
+            (change)="onFileChange($event)"
+          />
+        </div>
+        @if (formFacilityDetails.get('file')?.value) {
+          <div
+            class="file-input__selected"
+            [class.file-input__selected--invalid]="formFacilityDetails.get('file')?.invalid"
+          >
+            <div class="file-input__left">
+              <img
+                alt="file icon"
+                [src]="formFacilityDetails.get('file')?.invalid ? SVG.fileLight : SVG.file"
+              />
+              <span>{{ formFacilityDetails.get('file')?.value.name }}</span>
+            </div>
+
+            <img
+              class="file-input__delete"
+              alt="delete file"
+              [src]="formFacilityDetails.get('file')?.invalid ? SVG.closeLight : SVG.delete"
+              (click)="onDeleteFile()"
+              (keyup.enter)="onDeleteFile()"
+              tabindex="0"
+            />
+          </div>
+        }
+
+        @if (formFacilityDetails.get('file')?.getError('sizeError') && formFacilityDetails.get('file')?.touched) {
+          <span class="file-input__error"
+            >{{ formFacilityDetails.get('file')?.value.name }} too big. Maximum size: 5MB</span
+          >
+        }
+        @if (formFacilityDetails.get('file')?.getError('typeError') && formFacilityDetails.get('file')?.touched) {
+          <span class="file-input__error"
+            >{{ formFacilityDetails.get('file')?.value.name }} has invalid extension. Only JPG, PNG, PDF are
+            allowed</span
+          >
+        }
+        @if (formFacilityDetails.get('file')?.getError('required') && formFacilityDetails.get('file')?.touched) {
+          <span class="file-input__error">File must not be empty</span>
+        }
+      </div>
+
+      <div class="forms__input-wrapper">
+        <mdcr-input
+          label="Phone"
+          name="phone"
+          placeholder="Phone"
+          [type]="INPUT_TYPES.TEXT"
+          [errors]="formFacilityDetails.get('phone') | mdcrControlErrors"
+          formControlName="phone"
+        />
+        @if (formFacilityDetails.get('phone')?.hasError('required') && formFacilityDetails.get('phone')?.touched) {
+          <span class="error-message">Phone must not be empty</span>
+        }
+        @if (formFacilityDetails.get('phone')?.hasError('pattern') && formFacilityDetails.get('phone')?.touched) {
+          <span class="error-message">Invalid phone format</span>
+        }
+      </div>
+      <div class="forms__input-wrapper">
+        <mdcr-input
+          label="Website"
+          name="website"
+          placeholder="Website (optional)"
+          [type]="INPUT_TYPES.TEXT"
+          [errors]="formFacilityDetails.get('website') | mdcrControlErrors"
+          formControlName="website"
+        />
+        @if (formFacilityDetails.get('website')?.hasError('pattern') && formFacilityDetails.get('website')?.touched) {
+          <div class="error-message">Invalid website address</div>
+        }
+      </div>
+      <div class="forms__nav-buttons">
+        <mdcr-button
+          label="Back to Previous Step"
+          [styleClass]="BUTTON_STYLES.outlined + ' ' + BUTTON_STYLES.large"
+          [buttonWidth]="isDesktop ? '308px' : '100%'"
+          (buttonClick)="backStep()"
+        />
+        <mdcr-button
+          label="Continue"
+          [styleClass]="BUTTON_STYLES.filled + ' ' + BUTTON_STYLES.large"
+          [buttonWidth]="isDesktop ? '308px' : '100%'"
+          [disabled]="formFacilityDetails.invalid || formFacilityAddress.invalid"
+          (buttonClick)="nextStep()"
+        />
+      </div>
+    </form>
+  }
+
+  @case (3) {
+    <form
+      [formGroup]="formPersonalInfo"
+      class="forms"
+    >
+      <div class="forms__input-wrapper-group">
+        <div class="forms__input-wrapper">
+          <mdcr-input
+            label="First Name"
+            name="name"
+            placeholder="First Name"
+            [type]="INPUT_TYPES.TEXT"
+            [errors]="formPersonalInfo.get('name') | mdcrControlErrors"
+            formControlName="name"
+          />
+          @if (formPersonalInfo.get('name')?.hasError('required') && formPersonalInfo.get('name')?.touched) {
+            <span class="error-message">Name must not be empty</span>
+          }
+          @if (formPersonalInfo.get('name')?.hasError('pattern') && formPersonalInfo.get('name')?.touched) {
+            <span class="error-message">Invalid name format</span>
+          }
+        </div>
+        <div class="forms__input-wrapper">
+          <mdcr-input
+            label="Last Name"
+            name="surname"
+            placeholder="Last Name"
+            [type]="INPUT_TYPES.TEXT"
+            [errors]="formPersonalInfo.get('surname') | mdcrControlErrors"
+            formControlName="surname"
+          />
+          @if (formPersonalInfo.get('surname')?.hasError('required') && formPersonalInfo.get('surname')?.touched) {
+            <span class="error-message">Surname must not be empty</span>
+          }
+          @if (formPersonalInfo.get('surname')?.hasError('pattern') && formPersonalInfo.get('surname')?.touched) {
+            <span class="error-message">Invalid surname format</span>
+          }
+        </div>
+      </div>
+      <div class="forms__input-wrapper">
+        <mdcr-input
+          label="Phone Number"
+          name="phone"
+          placeholder="Phone Number"
+          [type]="INPUT_TYPES.TEXT"
+          [errors]="formPersonalInfo.get('phone') | mdcrControlErrors"
+          formControlName="phone"
+        />
+        @if (formPersonalInfo.get('phone')?.hasError('required') && formPersonalInfo.get('phone')?.touched) {
+          <span class="error-message">Phone must not be empty</span>
+        }
+        @if (formPersonalInfo.get('phone')?.hasError('pattern') && formPersonalInfo.get('phone')?.touched) {
+          <span class="error-message">Invalid phone format</span>
+        }
+      </div>
+
+      <div class="forms__input-wrapper">
+        <mdcr-input
+          label="E-mail"
+          name="email"
+          placeholder="E-mail"
+          [type]="INPUT_TYPES.EMAIL"
+          [errors]="formPersonalInfo.get('email') | mdcrControlErrors"
+          formControlName="email"
+        />
+        @if (formPersonalInfo.get('email')?.hasError('required') && formPersonalInfo.get('email')?.touched) {
+          <span class="error-message">Email must not be empty</span>
+        }
+        @if (formPersonalInfo.get('email')?.hasError('pattern') && formPersonalInfo.get('email')?.touched) {
+          <span class="error-message">Invalid email format</span>
+        }
+      </div>
+
+      <div class="forms__input-wrapper">
+        <mdcr-input
+          label="Password"
+          name="password"
+          placeholder="Password"
+          [type]="INPUT_TYPES.PASSWORD"
+          [errors]="formPersonalInfo.get('password') | mdcrControlErrors"
+          formControlName="password"
+        />
+        @if (formPersonalInfo.get('password')?.hasError('required') && formPersonalInfo.get('password')?.touched) {
+          <span class="error-message">Password must not be empty</span>
+        }
+        @if (formPersonalInfo.get('password')?.hasError('pattern') && formPersonalInfo.get('password')?.touched) {
+          <span class="error-message">Must include letters, numbers & one special character</span>
+        }
+      </div>
+
+      <div class="forms__input-wrapper">
+        <mdcr-input
+          label="Confirm Password"
+          name="confirmPassword"
+          placeholder="Confirm Password"
+          [type]="INPUT_TYPES.PASSWORD"
+          [errors]="confirmPasswordErrors"
+          formControlName="confirmPassword"
+        />
+        @if (
+          formPersonalInfo.get('confirmPassword')?.hasError('required') &&
+          formPersonalInfo.get('confirmPassword')?.touched
+        ) {
+          <span class="error-message">Confirm password must not be empty</span>
+        }
+        @if (confirmPasswordErrors) {
+          <span class="error-message">Passwords should match</span>
+        }
+      </div>
+      <div class="forms__container-checkbox">
+        <input
+          class="input-checkbox"
+          name="terms"
+          type="checkbox"
+          formControlName="terms"
+          id="terms"
+        />
+        <label for="terms"
+          >I agree to the
+          <a
+            [href]="APPLICATION_ROUTES.privacyPolicy"
+            target="_blank"
+            >Privacy Policy</a
+          >
+          and
+          <a
+            [href]="APPLICATION_ROUTES.termsAndConditions"
+            target="_blank"
+            >Terms and Conditions</a
+          >
+        </label>
+      </div>
+      <div class="forms__nav-buttons">
+        <mdcr-button
+          label="Back to Previous Step"
+          [styleClass]="BUTTON_STYLES.outlined + ' ' + BUTTON_STYLES.large"
+          [buttonWidth]="isDesktop ? '308px' : '100%'"
+          (buttonClick)="backStep()"
+        />
+        <mdcr-button
+          label="Submit"
+          [styleClass]="BUTTON_STYLES.filled + ' ' + BUTTON_STYLES.large"
+          [buttonWidth]="isDesktop ? '308px' : '100%'"
+          [disabled]="formPersonalInfo.invalid"
+          (buttonClick)="nextStep()"
+        />
+      </div>
+    </form>
+  }
+}

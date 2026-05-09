@@ -1,0 +1,49 @@
+<div class="container">
+  <div class="carousel-wrapper">
+    <div
+      class="carousel-inner"
+      #carousel
+    >
+      @switch (unitType()) {
+        @case (UNIT_STYLES.step) {
+          @for (unit of unitsToShow(); track $index; let i = $index) {
+            <mdcr-step-unit
+              [isActive]="i === currentSlide()"
+              [tag]="unit.tag"
+              [content]="unit.content"
+              [unitWidth]="unitWidth()"
+            />
+          }
+        }
+        @case (UNIT_STYLES.card) {
+          @for (unit of unitsToShow(); track $index; let i = $index) {
+            <mdcr-card-unit
+              [isActive]="i === currentSlide()"
+              [imageSrc]="unit.image"
+              [tag]="unit.tag"
+              [content]="unit.content"
+              [cliniciansContent]="unit.cliniciansContent"
+            />
+          }
+        }
+      }
+    </div>
+  </div>
+
+  <div class="navigation">
+    <mdcr-button
+      data-btn="carousel-prev"
+      [iconPath]="SVG.left"
+      [iconAlt]="'Left'"
+      [styleClass]="BUTTON_STYLES.iconFilled"
+      (buttonClick)="prev()"
+    />
+    <mdcr-button
+      data-btn="carousel-next"
+      [iconPath]="SVG.right"
+      [iconAlt]="'Right'"
+      [styleClass]="BUTTON_STYLES.iconFilled"
+      (buttonClick)="next(true)"
+    />
+  </div>
+</div>

@@ -1,0 +1,331 @@
+@use 'ui-kit-vars';
+@use 'ui-kit-typography';
+@use 'media-breakpoints' as breakpoints;
+
+:host {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.role-selection {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  align-items: stretch;
+
+  @include breakpoints.sm {
+    justify-content: center;
+    gap: 16px;
+    margin: 0 16px;
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 12px;
+    border: 2px solid var(--stroke-secondary-new-200);
+    background: var(--bg-primary);
+    cursor: pointer;
+
+    @include breakpoints.md {
+      padding: 8px;
+      align-items: center;
+      gap: 12px;
+    }
+
+    img {
+      width: 67px;
+      height: 67px;
+      margin-left: 12px;
+      flex-shrink: 0;
+
+      @include breakpoints.md {
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    &:hover {
+      border: 2px solid var(--stroke-secondary-new);
+      cursor: pointer;
+      background: var(--bg-secondary);
+    }
+
+    &--selected {
+      border: 2px solid var(--stroke-accent);
+      background: var(--bg-accent-light-blue);
+
+      img {
+        fill: var(--bg-accent-dark-blue);
+        stroke: var(--stroke-accent);
+      }
+
+      .role-selection__option-text-header,
+      .role-selection__option-text-features {
+        color: var(--text-accent-dark-blue);
+      }
+    }
+  }
+
+  &__option-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+
+    @include breakpoints.sm {
+      gap: 0;
+    }
+  }
+
+  &__option-text-header {
+    @extend %subtitle-muted;
+  }
+
+  &__option-text-features {
+    text-align: left;
+    @extend %text-18-muted;
+  }
+
+  &__nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+
+    @include breakpoints.sm {
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 12px;
+      margin-top: 30vh;
+    }
+  }
+}
+
+.forms {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  padding-bottom: 40px;
+  width: 640px;
+
+  @include breakpoints.sm {
+    width: 343px;
+    padding-bottom: 12px; 
+  }
+
+  &__header {
+    @extend %subtitle-primary;
+    color: var(--text-accent-dark-blue);
+  }
+
+  mdcr-option-select {
+    width: 100%;
+  }
+
+  &__nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+
+    @include breakpoints.sm {
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 32px;
+    width: 100%;
+
+    mdcr-input {
+      width: 100%;
+    }
+  }
+
+  &__input-wrapper-group {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    gap: 24px;
+  }
+
+  &__input-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    mdcr-input,
+    mdcr-single-select {
+      width: 100%;
+    }
+
+    .error-message {
+      color: var(--text-error);
+      padding-left: 16px;
+      @extend %text-error;
+    }
+  }
+
+  mdcr-option-select {
+    .option-select {
+      background: var(--bg-secondary);
+    }
+  }
+
+  &__container-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  input[type='checkbox'] {
+    border: 1px solid var(--stroke-primary);
+    appearance: none;
+    position: relative;
+    width: 18px;
+    height: 18px;
+    padding: 0px;
+    margin: 0px;
+    border-radius: 2px;
+
+    & + label {
+      display: inline;
+      position: relative;
+      transform: none;
+      left: 0;
+      @extend %text-content;
+    }
+
+    & + label a {
+      color: var(--text-accent-dark-blue);
+      text-decoration: underline;
+      text-underline-offset: 3.25px;
+      text-decoration-thickness: 0.75px;
+    }
+
+    &:checked {
+      background-color: var(--bg-accent-dark-blue);
+      border-color: var(--bg-accent-dark-blue);
+    }
+
+    &:checked::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 6px;
+      width: 5px;
+      height: 10px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+  }
+}
+
+.file-input {
+  display: flex;
+  gap: 8px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+
+  &__container {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px dashed var(--stroke-secondary-new);
+    background: var(--bg-secondary);
+
+    .file-input__label {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      padding: 18px 16px;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      align-self: stretch;
+    }
+
+    img {
+      display: flex;
+      width: 40px;
+      height: 40px;
+      padding: 5px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .file-input__label-text {
+      @extend %text-14-muted;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .file-input__text {
+      @extend %text-label-small;
+    }
+
+    input[type='file'] {
+      display: none;
+    }
+
+    &:hover {
+      box-shadow: var(--card-shadow-2);
+    }
+  }
+
+  &__selected {
+    display: flex;
+    height: 40px;
+    padding: 8px 16px;
+    justify-content: space-between;
+    align-items: center;
+    align-self: stretch;
+    border-radius: 8px;
+    border: 1px solid var(--stroke-secondary-new-200);
+    background: var(--bg-primary);
+    @extend %text-label-small;
+
+    &--invalid {
+      background-color: var(--bg-error);
+      @extend %text-dark-bg;
+    }
+  }
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__delete {
+    cursor: pointer;
+  }
+
+  &__error {
+    @extend %text-error;
+    align-self: flex-start;
+    padding-left: 16px;
+  }
+}

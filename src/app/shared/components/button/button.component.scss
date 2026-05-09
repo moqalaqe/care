@@ -1,0 +1,84 @@
+@use 'ui-kit-buttons';
+@use 'ui-kit-typography';
+@use 'media-breakpoints' as breakpoints;
+
+:host {
+    --button-width: unset;
+}
+
+button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    align-self: stretch;
+    width: var(--button-width);
+    white-space: nowrap;
+}
+
+.button-filled {
+    @extend %button-filled;
+}
+
+.button-neutral-filled {
+    @extend %button-neutral-filled;
+}
+
+.button-error-filled {
+    @extend %button-error-filled;
+}
+
+.button-outlined {
+    @extend %button-outlined;
+}
+
+.button-outlined-muted {
+    @extend %button-outlined-muted;
+}
+
+.button-text-muted {
+  @extend %button-text-muted;
+}
+
+.button-neutral-outlined {
+    @extend %button-neutral-outlined;
+}
+
+.button-medium {
+    padding: 8px 24px;
+}
+
+.button-large {
+    padding: 12px 24px;
+}
+
+.button-text {
+    @extend %button-text;
+
+    @include breakpoints.md {
+        padding: 0;
+        margin-bottom: 6px;
+        --button-on-hover-background: transparent;
+        --button-active-background: transparent;
+    }
+}
+
+.button-error {
+    @extend %button-error;
+}
+
+.icon-button-filled {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+
+    @extend %icon-button-filled;
+}
+
+.icon-button {
+    width: 24px;
+    height: 24px;
+    padding: 4.25px;
+    background: transparent;
+    cursor: pointer;
+}

@@ -1,0 +1,117 @@
+<section class="clinicians">
+  <mdcr-button
+    [label]="'Back to Homepage'"
+    [iconPath]="'/assets/svg/left-2.svg'"
+    [styleClass]="BUTTON_STYLES.outlined + ' ' + BUTTON_STYLES.large"
+    (buttonClick)="onBackHome()"
+  />
+
+  <div class="clinicians__header">
+    <h2 class="clinicians__title">Clinicians ({{ allClinicians().length }})</h2>
+
+    <mdcr-button
+      [label]="'Add New Clinician'"
+      [iconPath]="'/assets/svg/add-icon.svg'"
+      [styleClass]="BUTTON_STYLES.filled + ' ' + BUTTON_STYLES.large"
+      (buttonClick)="onAddClinician()"
+    />
+  </div>
+
+  @if (allClinicians().length) {
+    <div class="clinicians__filters">
+      <mdcr-input-search
+        [placeholder]="'Type name, phone or email'"
+        [iconPath]="'/assets/svg/search-1.svg'"
+        (valueChange)="onSearch($event)"
+      />
+      <mdcr-multi-select
+        [placeholder]="'Position'"
+        [options]="POSITIONS"
+        [value]="positionFilter()"
+        (valueChange)="onPositionChange($event)"
+      />
+      <mdcr-single-select
+        [placeholder]="'Sort by Last Name'"
+        [options]="SORT_OPTIONS"
+        [value]="sortOrder()"
+        (valueChange)="onSortChange($event)"
+      />
+    </div>
+  }
+
+  @if (clinicians().length) {
+    <table class="clinicians__table">
+      <thead class="clinicians__table-head">
+        <tr class="clinicians__table-row">
+          <th class="clinicians__table-cell">First Name</th>
+          <th class="clinicians__table-cell">Last Name</th>
+          <th class="clinicians__table-cell">Position</th>
+          <th class="clinicians__table-cell">Phone number</th>
+          <th class="clinicians__table-cell">Email</th>
+          <th class="clinicians__table-cell clinicians__table-cell--actions"></th>
+        </tr>
+      </thead>
+      <tbody class="clinicians__table-body">
+        @for (clinician of clinicians(); track clinician.id) {
+          <tr class="clinicians__table-row">
+            <td class="clinicians__table-cell">{{ clinician.firstName }}</td>
+            <td class="clinicians__table-cell">{{ clinician.lastName }}</td>
+            <td class="clinicians__table-cell">{{ clinician.position }}</td>
+            <td class="clinicians__table-cell clinicians__table-cell--link">{{ clinician.phoneNumber }}</td>
+            <td class="clinicians__table-cell clinicians__table-cell--link">{{ clinician.email }}</td>
+            <td class="clinicians__table-cell clinicians__table-cell--actions">
+              <mdcr-button
+                [iconPath]="'/assets/svg/trash-icon.svg'"
+                [styleClass]="BUTTON_STYLES.text"
+                (buttonClick)="onDeleteClinician()"
+              />
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    @if (allClinicians().length) {
+      <div class="clinicians__not-found">
+        <img
+          class="clinicians__not-found-icon"
+          src="/src/assets/svg/magnifying-glass.svg"
+          alt="No specialists found"
+        />
+        <h3 class="clinicians__not-found-title">No specialists found</h3>
+        <p class="clinicians__not-found-subtitle">
+          Try changing your search terms and filters, or view all available specialists
+        </p>
+        <mdcr-button
+          [label]="'Go to the List of Clinicians'"
+          [styleClass]="BUTTON_STYLES.filled + ' ' + BUTTON_STYLES.large"
+          (buttonClick)="onSearch('')"
+        />
+      </div>
+    } @else {
+      <div class="clinicians__empty">
+        <img
+          class="clinicians__empty-icon"
+          src="/src/assets/svg/empty-folder-icon.svg"
+          alt="No data"
+        />
+        <p class="clinicians__empty-text">No data. There is no information yet</p>
+        <mdcr-button
+          [label]="'Add New Clinician'"
+          [iconPath]="'/assets/svg/add-icon.svg'"
+          [styleClass]="BUTTON_STYLES.filled + ' ' + BUTTON_STYLES.large"
+          (buttonClick)="onAddClinician()"
+        />
+      </div>
+    }
+  }
+
+  @if (allClinicians().length && clinicians().length) {
+    <mdcr-paginator
+      [page]="page()"
+      [pageSize]="PAGE_SIZE"
+      [totalItems]="allClinicians().length"
+      (pageChange)="onPageChange($event)"
+    />
+  }
+</section>

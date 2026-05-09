@@ -1,0 +1,121 @@
+@use 'ui-kit-typography';
+@use 'media-breakpoints' as breakpoints;
+
+.container {
+  width: 464px;
+  padding: 16px;
+
+  @include breakpoints.sm {
+    width: 100%;
+  }
+
+  &__resend {
+    height: 40px;
+    align-items: center;
+    margin-top: 4px;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+.container__title {
+  align-self: stretch;
+  text-align: center;
+  margin-bottom: 4px;
+  @extend %subtitle-dark-blue;
+
+  @include breakpoints.sm {
+    font-size: 18px;
+  }
+}
+
+.container__subtitle {
+  align-self: stretch;
+  text-align: center;
+  overflow-wrap: break-word;
+
+  @extend %text-content-muted;
+
+  @include breakpoints.sm {
+    font-size: 16px;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &__code-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 24px;
+    margin-bottom: 24px;
+  }
+}
+
+.form__actions {
+  width: 100%;
+  display: flex;
+  gap: 32px;
+
+  @include breakpoints.sm {
+    gap: 24px;
+  }
+}
+
+.code-field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  @include breakpoints.sm {
+    gap: 6px;
+  }
+}
+
+.code-digit {
+  width: 56px;
+  height: 72px;
+  border-radius: 8px;
+  border: 1px solid var(--stroke-muted);
+  text-align: center;
+
+  @include breakpoints.sm {
+    width: 45px;
+    height: 58px;
+  }
+
+  @extend %subtitle-dark-blue;
+
+  &:focus {
+    outline: none;
+    border-color: var(--stroke-accent);
+  }
+
+  &--invalid {
+    border-color: var(--stroke-error);
+  }
+}
+
+.error-message {
+  @extend %text-14-muted;
+  color: var(--text-error);
+}
+
+.grow {
+  flex-grow: 1;
+}
+
+.timer-message {
+  @extend %text-content-muted;
+
+  &__count {
+    color: var(--text-accent-dark-blue);
+  }
+}

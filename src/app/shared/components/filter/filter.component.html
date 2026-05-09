@@ -1,0 +1,48 @@
+<div
+  class="date-picker"
+  [class.date-picker--has-dates]="hasDates()"
+  (click)="toggleCalendar()"
+  (keydown.enter)="toggleCalendar()"
+  tabindex="0"
+>
+  <div class="date-picker__period">
+    <span>Time period</span>
+    @if (hasDates()) {
+      <span class="date-picker__selected-dates">{{ selectedRangeLabel() }}</span>
+    }
+  </div>
+
+  @if (hasDates()) {
+    <img
+      [src]="SVG.closeWhite"
+      alt="close white"
+      class="date-picker__close"
+      (click)="changeClearTrigger()"
+      (keydown.enter)="changeClearTrigger()"
+      tabindex="0"
+    />
+  } @else {
+    <img
+      [src]="SVG.arrowDown"
+      class="date-picker__arrow"
+      [class.date-picker__arrow--rotate]="isOpened()"
+      alt="arrow down"
+    />
+  }
+
+  @if (isCalendarFilter()) {
+    <mdcr-calendar
+      (rangeSelected)="onRangeSelected($event)"
+      [isOpened]="isOpened()"
+      [clearTrigger]="isClearTriggered()"
+      (cleared)="changeClearTrigger()"
+    />
+  } @else {
+    <mdcr-dropdown
+      (rangeSelected)="onRangeSelected($event)"
+      [isOpened]="isOpened()"
+      [clearTrigger]="isClearTriggered()"
+      (cleared)="changeClearTrigger()"
+    />
+  }
+</div>

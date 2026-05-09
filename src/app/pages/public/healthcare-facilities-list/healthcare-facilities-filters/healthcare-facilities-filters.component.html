@@ -1,0 +1,23 @@
+<div class="filters">
+  <mdcr-input-search
+    [type]="'text'"
+    [placeholder]="'Type facility name'"
+    [iconPath]="SVG.inputSearch"
+    [iconAlt]="'Search'"
+  />
+
+  <mdcr-multi-select
+    [options]="facilityTypeOptions"
+    [placeholder]="'Facility type'"
+  />
+
+  <mdcr-multi-select
+    [options]="locationOptions"
+    [placeholder]="'Select locations'"
+  />
+</div>
+
+<mdcr-button
+  [styleClass]="BUTTON_STYLES.icon"
+  [iconPath]="SVG.sortArrows"
+/>

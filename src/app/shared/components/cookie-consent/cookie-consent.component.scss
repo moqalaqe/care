@@ -1,0 +1,98 @@
+@use 'ui-kit-typography';
+@use 'media-breakpoints';
+
+.cookie-banner {
+  position: fixed;
+  max-width: 416px;
+  bottom: 46px;
+  right: 16px;
+  padding: 16px;
+  background: var(--bg-primary);
+  border-radius: 8px;
+  box-shadow: var(--cookie-consent-shadow);
+  z-index: 1000;
+
+  @include media-breakpoints.sm {
+    right: 0;
+    bottom: 0;
+  }
+
+  &__close-btn {
+    position: absolute;
+    right: 16px;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__icon {
+    margin: 0 auto 16px;
+    display: flex;
+  }
+
+  &__title {
+    margin-bottom: 4px;
+    text-align: center;
+
+    @extend %subtitle-primary;
+    color: var(--bg-accent-dark-blue);
+  }
+
+  &__text {
+    text-align: center;
+    margin-bottom: 18px;
+
+    @extend %text-16-muted;
+    line-height: 24px;
+  }
+
+  &__link-container {
+    text-align: center;
+    margin-bottom: 16px;
+    display: none;
+  }
+
+  &__link {
+    color: var(--bg-accent-blue);
+    text-decoration: none;
+    font-weight: 600;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__button-group {
+    display: flex;
+    gap: 24px;
+
+    @include media-breakpoints.sm {
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+}
+
+.btn {
+  padding: 12px 53px;
+  border-radius: 8px;
+  line-height: 24px;
+  cursor: pointer;
+
+  &--outline {
+    border: 1px solid var(--stroke-secondary-new);
+    background: transparent;
+
+    @extend %text-body-tertiary;
+  }
+
+  &--primary {
+    background: var(--bg-accent-dark-blue);
+    border: 1px solid var(--bg-accent-dark-blue);
+
+    @extend %text-bold-white;
+  }
+}

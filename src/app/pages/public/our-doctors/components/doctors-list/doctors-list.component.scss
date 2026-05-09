@@ -1,0 +1,18 @@
+:host {
+    &::after {
+    content: '';
+    background: var(--stroke-secondary-new-200);
+    position: absolute;
+    height: 2px;
+    width: calc(100% - 128px);
+    margin: 0 64px;
+    border-radius: 100px;
+  }
+}
+ .doctor-grid {
+   display: grid;
+   grid-template-columns: repeat(4, 1fr);
+   gap: 32px;
+   background-color: var(--bg-primary);
+   padding: 32px 64px;
+ }

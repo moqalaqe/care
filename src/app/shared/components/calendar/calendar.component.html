@@ -1,0 +1,74 @@
+<div
+  class="calendar"
+  (click)="$event.stopPropagation()"
+  (keydown.enter)="$event.stopPropagation()"
+  tabindex="0"
+  [class.calendar--open]="isOpened()"
+>
+  <div class="calendar__fast-ranges">
+    @for (item of CALENDAR_FAST_RANGE; track $index) {
+      <span
+        class="calendar__fast-ranges-item"
+        [class.calendar__fast-ranges-item--selected]="item === selectedFastRange()"
+        (click)="selectRange(item)"
+        (keydown.enter)="selectRange(item)"
+        tabindex="0"
+        >{{ item }}</span
+      >
+    }
+  </div>
+
+  <div class="calendar__right">
+    <div class="calendar__selected-range">
+      <img
+        class="calendar__icon"
+        alt="calendar-icon"
+        [src]="SVG.calendar2"
+      />
+      @if (selectedRangeDisplay()) {
+        <span class="calendar__selected-range-date"> {{ selectedRangeDisplay() }}</span>
+        <img
+          class="calendar__close-circle-icon"
+          alt="close-circle-icon"
+          [src]="SVG.closeCircle"
+          (click)="clearRange()"
+          (keydown.enter)="clearRange()"
+          tabindex="0"
+        />
+      } @else {
+        <span class="calendar__selected-range-without-date">Choose Date</span>
+      }
+    </div>
+
+    <div class="calendar__content">
+      <mdcr-calendar-switch-month
+        [month]="month()"
+        [year]="year()"
+        (monthChanged)="onMonthChange($event)"
+        (yearChanged)="onYearChange($event)"
+      />
+      <mdcr-calendar-template
+        [startDate]="startDate()"
+        [endDate]="endDate()"
+        [month]="month()"
+        [year]="year()"
+        (dateSelected)="selectDate($event)"
+      />
+      <div class="calendar__actions">
+        <mdcr-button
+          [label]="'Apply'"
+          [styleClass]="BUTTON_STYLES.outlined + ' ' + BUTTON_STYLES.medium"
+          [buttonWidth]="'224px'"
+          (buttonClick)="applyRange()"
+        />
+
+        <mdcr-button
+          [label]="'Clear'"
+          [styleClass]="BUTTON_STYLES.textMuted + ' ' + BUTTON_STYLES.medium"
+          (buttonClick)="clearRange()"
+          [buttonWidth]="'224px'"
+        />
+      </div>
+    </div>
+  </div>
+</div>

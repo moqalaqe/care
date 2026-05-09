@@ -1,0 +1,55 @@
+@use 'sass:math';
+
+@mixin typography($family, $style, $weight, $size, $line-height, $color: 'none', $spacing: 0) {
+  font-family: $family, sans-serif;
+  font-style: $style;
+  font-weight: $weight;
+  font-size: $size;
+  line-height: $line-height;
+  color: $color;
+  letter-spacing: $spacing;
+}
+
+@mixin button(
+  $radius, $borderWidth, 
+  $borderColor, $backgroundColor, $color, 
+  $borderColorOnHover, $backgroundOnHover, $opacityOnHover, $shadowOnHover, 
+  $backgroundActive, $opacityActive,
+  $borderColorOnFocus, $backgroundOnFocus, $opacityOnFocus, $colorOnFocus, 
+  $borderColorDisabled, $backgroundDisabled, $colorDisabled
+) {
+  border-radius: $radius;
+  border: $borderWidth solid $borderColor;
+  background-color: $backgroundColor;
+  color: $color;
+
+  &:hover:enabled {
+    border: $borderWidth solid $borderColorOnHover;
+    background-color: $backgroundOnHover;
+    color: $color;
+    opacity: $opacityOnHover;
+    cursor: pointer;
+    box-shadow: $shadowOnHover;
+  }
+  
+  &:active:enabled {
+    border: $borderWidth solid $borderColor;
+    background-color: $backgroundActive;
+    color: $color;
+    opacity: $opacityActive;
+  }
+
+  &:focus {
+    border: $borderWidth solid $borderColorOnFocus;
+    background-color: $backgroundOnFocus;
+    color: $colorOnFocus;
+    opacity: $opacityOnFocus;
+  }
+
+  &:disabled {
+    border: $borderWidth solid $borderColorDisabled;
+    background-color: $backgroundDisabled;
+    cursor: auto;
+    color: $colorDisabled;
+  }
+}

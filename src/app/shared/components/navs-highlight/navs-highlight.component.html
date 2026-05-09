@@ -1,0 +1,51 @@
+<div class="menu-container">
+  <div
+    class="menu-header"
+    (click)="toggleVisibility(); toggleActive()"
+    (keydown)="onKeyDownContainer($event)"
+    tabindex="0"
+  >
+    <span>Introduction</span>
+    <img
+      data-img="header-close"
+      alt="Close"
+      height="22"
+      width="22"
+      class="menu-header__arrow"
+      [src]="SVG.arrowDown"
+      tabindex="{0}"
+      [class.menu-header__arrow--collapsed]="isActive()"
+    />
+  </div>
+  @if (isVisible()) {
+    <div class="menu-content">
+      @for (item of navItems(); track item) {
+        <li
+          class="menu-content__item"
+          [class.item--active]="item === activeItem()"
+          (click)="selectItem(item); toggleVisibility(); toggleActive()"
+          (keydown)="onKeyDownContainer($event)"
+          tabindex="0"
+        >
+          {{ item }}
+        </li>
+      }
+    </div>
+  }
+</div>
+
+<nav class="nav">
+  <ul class="nav__list">
+    @for (item of navItems(); track item) {
+      <li
+        class="item"
+        [class.item--active]="item === activeItem()"
+        (click)="selectItem(item)"
+        (keydown)="onKeyDown($event, item)"
+        tabindex="0"
+      >
+        {{ item }}
+      </li>
+    }
+  </ul>
+</nav>

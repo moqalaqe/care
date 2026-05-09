@@ -1,0 +1,75 @@
+<div
+  class="option-select"
+  [class.opened]="isOpened()"
+  [class.closed]="!isOpened()"
+  [class.disabled]="isDisabled()"
+  [class.has-value]="hasValue()"
+>
+  <button
+    type="button"
+    class="trigger"
+    [attr.aria-expanded]="isOpened()"
+    aria-haspopup="listbox"
+    (click)="togglePanel($event)"
+    [class.invalid]="isInvalid()"
+  >
+    <span class="label">
+      @if (isOpened() && !hasValue()) {
+        <span class="key placeholder">{{ placeholder() }}</span>
+      } @else {
+        <span class="key">{{ placeholder() }}:</span>
+        <span class="value">{{ selectedLabel() }}</span>
+      }
+    </span>
+
+    @if (isOpened() && !hasValue()) {
+      <img
+        class="chevron"
+        [src]="iconPath() ?? SVG.arrowDown"
+        [alt]=""
+      />
+    }
+  </button>
+
+  @if (hasValue() && !isOpened()) {
+    <button
+      type="button"
+      class="clear-button"
+      (click)="clearSelection($event)"
+      aria-label="Clear selection"
+    >
+      <img
+        class="clear-icon"
+        [src]="SVG.closeGrey"
+        alt=""
+      />
+    </button>
+  }
+
+  @if (isOpened()) {
+    <div
+      class="panel"
+      role="listbox"
+      aria-multiselectable="false"
+      tabindex="0"
+      (click)="$event.stopPropagation()"
+      (keydown.enter)="$event.stopPropagation()"
+      (keydown.space)="$event.preventDefault(); $event.stopPropagation()"
+    >
+      @for (option of options(); track option.value) {
+        <div
+          role="option"
+          tabindex="0"
+          [attr.aria-selected]="isSelected(option.value)"
+          class="option"
+          [class.selected]="isSelected(option.value)"
+          (click)="onOptionClick(option.value, $event)"
+          (keydown.enter)="onOptionClick(option.value, $event)"
+          (keydown.space)="$event.preventDefault(); onOptionClick(option.value, $event)"
+        >
+          <span class="text">{{ option.label }}</span>
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,61 @@
+<div class="validvation">
+  <div class="validation__form-container">
+    <div class="validation__header">
+      <h1 class="validation__title">Forgot Your Password?</h1>
+      <p>Enter your email so that we can send you password reset link</p>
+    </div>
+    <form
+      [formGroup]="recoveryForm"
+      (ngSubmit)="onSubmit()"
+      class="validation__form"
+    >
+      <div class="validation__inputs">
+        <div>
+          <mdcr-input
+            [label]="'Email or phone number'"
+            [name]="'contact'"
+            [placeholder]="'Enter email or phone number'"
+            [type]="'text'"
+            [errors]="recoveryForm.get('contact')?.touched ? recoveryForm.get('contact')?.errors : null"
+            formControlName="contact"
+          />
+          @if (recoveryForm.get('contact')?.hasError('emailOrPhone') && recoveryForm.get('contact')?.touched) {
+            <div class="validation__message validation__message--inline">Invalid email or phone number</div>
+          } @else if (recoveryForm.get('contact')?.hasError('notFound') && recoveryForm.get('contact')?.touched) {
+            <div class="validation__message validation__message--inline">Email or phone number not found.</div>
+          }
+        </div>
+      </div>
+      <div class="validation__buttons">
+        <mdcr-button
+          [label]="'Back to Sign in'"
+          [styleClass]="BUTTON_STYLES.outlined + ' ' + BUTTON_STYLES.large"
+          (buttonClick)="goToSignInpage()"
+        />
+        <mdcr-button
+          [label]="'Get Reset Link'"
+          [styleClass]="BUTTON_STYLES.filled + ' ' + BUTTON_STYLES.large"
+          [disabled]="recoveryForm.invalid"
+          [type]="'submit'"
+        />
+      </div>
+    </form>
+  </div>
+  <div class="validation__footer-group">
+    <div class="validation__signup">
+      <span class="validation__signup-text">New here?</span>
+      <a
+        routerLink="/sign-up"
+        class="validation__signup-link"
+        >Sign Up</a
+      >
+    </div>
+    <div class="validation__copyright">© 2025 MedCare Pvt. Ltd. All rights reserved.</div>
+  </div>
+</div>
+@if (showSessionTimeoutModal()) {
+  <mdcr-session-timeout-popup
+    (extendSession)="onExtendSession()"
+    (cancelSession)="onCancelSession()"
+  />
+}

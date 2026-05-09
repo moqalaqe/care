@@ -1,0 +1,44 @@
+.filters-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &__options{
+    display: flex;
+    gap: 20px;
+
+    button{
+      background: transparent;
+      color: rgb(126, 191, 255);
+      border: 0;
+      cursor: pointer;
+    }
+  }
+
+  &__search{
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    input {
+      height: 100%;
+      outline: 1px solid var(--stroke-primary);
+      padding: 8px;
+      padding-left: 40px;
+      min-width: 250px;
+      border-radius: 6px;
+    }
+
+    img{
+      position: absolute;
+      top: 9px;
+      left: 12px;
+    }
+  }
+
+  &__swap{
+    cursor: pointer;
+  }
+
+
+}

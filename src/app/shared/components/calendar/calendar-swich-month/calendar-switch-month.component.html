@@ -1,0 +1,21 @@
+<div class="calendar-switch-month">
+  <img
+    class="calendar-switch-month__icon"
+    [src]="SVG.leftBack"
+    (click)="prevMonth()"
+    (keydown.enter)="prevMonth()"
+    tabindex="0"
+    alt="leftBack"
+  />
+
+  <span> {{ MONTHS[month()] }} {{ year() }} </span>
+
+  <img
+    class="calendar-switch-month__icon"
+    [src]="SVG.rightNext"
+    (click)="nextMonth()"
+    (keydown.enter)="nextMonth()"
+    tabindex="0"
+    alt="rightNext"
+  />
+</div>

@@ -1,0 +1,38 @@
+@use 'ui-kit-vars';
+@use 'ui-kit-typography';
+@use 'ui-kit-buttons';
+@use 'media-breakpoints' as breakpoints;
+
+.facilities {
+  &__clinicians {
+    background-color: var(--bg-primary);
+  }
+
+  &__clinicians-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 64px;
+    @include breakpoints.md {
+      padding-left: 5%;
+      padding-right: 6%;
+    }
+  }
+
+  &__clinicians-title {
+    @extend %subtitle-primary;
+    color: var(--text-accent-dark-blue);
+    margin: 0;
+  }
+
+  &__clinicians-link {
+    @extend %text-subtitle-dark-blue;
+    color: var(--text-accent-blue);
+    margin: 0;
+  }
+
+  &__clinicians-list {
+    width: 100%;
+  }
+}

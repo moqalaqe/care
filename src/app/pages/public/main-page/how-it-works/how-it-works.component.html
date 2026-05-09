@@ -1,0 +1,17 @@
+<div class="container">
+  <div class="container__info">
+    <div class="tag">
+      <h3 class="tag-text">HOW IT WORKS</h3>
+    </div>
+
+    <h2 class="title">Experience Seamless Healthcare <span>in Just a Few Steps</span></h2>
+  </div>
+
+  <mdcr-carousel
+    [unitsContent]="STEPS_CAROUSEL_CONTENT"
+    [unitType]="UNIT_STYLES.step"
+    [autoPlayDelay]="6000"
+    [unitWidth]="unitWidth()"
+    [wrapperWidth]="wrapperWidth()"
+  />
+</div>

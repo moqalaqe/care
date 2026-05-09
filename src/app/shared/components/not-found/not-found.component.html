@@ -1,0 +1,15 @@
+@if (isVisible()) {
+  <div class="content">
+    <img
+      class="content__icon"
+      [src]="SVG.magnifyingGlass"
+      alt=""
+    />
+    <h3 class="content__title">{{ title() }}</h3>
+    <p class="content__subtitle">{{ subtitle() }}</p>
+
+    <div class="content__actions">
+      <ng-content />
+    </div>
+  </div>
+}

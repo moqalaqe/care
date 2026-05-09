@@ -1,0 +1,9 @@
+<div class="container">
+  @if (showChoicePageFlag()) {
+    <mdcr-sign-up-header />
+    <mdcr-sign-up-form />
+  } @else {
+    <mdcr-sign-up-choice (setChoicePageVisibility)="handleShowChoicePageFlag($event)" />
+  }
+  <mdcr-sign-up-footer />
+</div>

@@ -1,0 +1,74 @@
+@use 'ui-kit-vars';
+@use 'media-breakpoints' as breakpoints;
+
+:host {
+  --header-height: unset;
+}
+
+header {
+  display: flex;
+  padding: 18px 64px;
+  justify-content: space-between;
+  gap: 48px;
+  align-items: center;
+  background: var(--bg-primary);
+  z-index: 3;
+  position: relative;
+
+  &.logged-in {
+    background: var(--bg-secondary);
+  }
+
+  @include breakpoints.md {
+    padding: 16px 32px;
+  }
+
+  @include breakpoints.sm {
+    padding: 8px 16px;
+  }
+
+  img {
+    cursor: pointer;
+    @include breakpoints.md {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
+
+.header-menu {
+  background: var(--bg-primary);
+  width: 100%;
+  position: absolute;
+  transform: translateY(calc(-100% - var(--header-height)));
+  transition: transform 1s;
+  z-index: 2;
+  padding: 10px;
+
+  @include breakpoints.md {
+    padding: 16px 32px;
+  }
+
+  @include breakpoints.sm {
+    padding: 0 16px;
+  }
+
+  &.active {
+    transform: translate(0);
+  }
+}
+
+hr {
+  padding-top: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--stroke-secondary-new-200);
+}
+
+mdcr-header-action-content {
+  width: 100%;
+}
+
+mdcr-agreements-links {
+  display: block;
+  padding: 16px 0;
+}

@@ -1,0 +1,11 @@
+<div class="facilities-list">
+  <mdcr-billboard
+    [title]="'Choose your Healthcare providers'"
+    [subtitle]="'Get to know all Healthcare facilities in your application'"
+  />
+
+  <div class="facilities-list__content">
+    <mdcr-healthcare-facilities-filters />
+    <mdcr-healthcare-facilities-table [healthcareFacilities]="healthcareFacilities()" />
+  </div>
+</div>

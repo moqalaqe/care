@@ -1,0 +1,22 @@
+<mdcr-billboard
+  [title]="'Meet Our Clinicians'"
+  [subtitle]="'Get to know our experienced and trusted medical professionals'"
+/>
+
+<mdcr-doctors-filters (filtersChange)="onFiltersChange($event)" />
+
+@if (store.filteredDoctors().length) {
+  <mdcr-doctors-list [doctors]="store.filteredDoctors()" />
+} @else {
+  <mdcr-not-found
+    [title]="'No specialists found'"
+    [subtitle]="'Try changing your search terms and filters, or view all available specialists'"
+    [isVisible]="true"
+  >
+    <mdcr-button
+      [label]="'View All Specialists'"
+      [styleClass]="BUTTON_STYLES.filled + ' ' + BUTTON_STYLES.large"
+      (buttonClick)="clearAll()"
+    />
+  </mdcr-not-found>
+}

@@ -1,0 +1,15 @@
+@if (iconPath()) {
+  <img
+    class="input__icon"
+    [src]="iconPath()"
+    [alt]="iconAlt()"
+  />
+}
+<input
+  class="input__field"
+  [type]="type()"
+  [placeholder]="placeholder()"
+  [disabled]="isDisabled()"
+  [value]="value()"
+  (input)="valueChange.emit($any($event.target).value)"
+/>

@@ -1,0 +1,8 @@
+{
+    "/api": {
+        "target": "https://gateway-dev.rn-medcare.andersenlab.dev",
+        "secure": true,
+        "changeOrigin": true,
+        "logLevel": "debug"
+    }
+}

@@ -1,0 +1,128 @@
+<section class="sysadmin-widgets">
+  <div class="sysadmin-widgets__row">
+    <article class="sysadmin-widget">
+      <header class="sysadmin-widget__header">
+        <img
+          class="sysadmin-widget__icon"
+          [src]="SVG.home1"
+          alt="Active healthcare facilities"
+        />
+        <span class="sysadmin-widget__title">Active Healthcare Facilities</span>
+      </header>
+
+      <div class="sysadmin-widget__body">
+        <div class="sysadmin-widget__number-link">
+          <span class="sysadmin-widget__number">{{ kpis().activeFacilities }}</span>
+          <img
+            class="sysadmin-widget__link-icon"
+            [src]="SVG.foreign"
+            alt="open"
+          />
+        </div>
+      </div>
+    </article>
+
+    <article class="sysadmin-widget">
+      <header class="sysadmin-widget__header">
+        <img
+          class="sysadmin-widget__icon"
+          [src]="SVG.profileAccepted2"
+          alt="Total patients"
+        />
+        <span class="sysadmin-widget__title">Total Patients</span>
+      </header>
+
+      <div class="sysadmin-widget__body">
+        <div class="sysadmin-widget__number-link">
+          <span class="sysadmin-widget__number">{{ kpis().activePatients }}</span>
+          <img
+            class="sysadmin-widget__link-icon"
+            [src]="SVG.foreign"
+            alt="open"
+          />
+        </div>
+      </div>
+    </article>
+
+    <article class="sysadmin-widget">
+      <header class="sysadmin-widget__header">
+        <img
+          class="sysadmin-widget__icon"
+          [src]="SVG.watch"
+          alt="Wait Moderation"
+        />
+        <span class="sysadmin-widget__title">Wait Moderation</span>
+      </header>
+
+      <div class="sysadmin-widget__body">
+        <div class="sysadmin-widget__number-link">
+          <span class="sysadmin-widget__number">{{ kpis().pendingReviews }}</span>
+          <img
+            class="sysadmin-widget__link-icon"
+            [src]="SVG.foreign"
+            alt="open"
+          />
+        </div>
+      </div>
+    </article>
+
+    <article class="sysadmin-widget">
+      <header class="sysadmin-widget__header">
+        <img
+          class="sysadmin-widget__icon"
+          [src]="SVG.documentAlignLeft7"
+          alt="Active subscriptions"
+        />
+        <span class="sysadmin-widget__title">Active subscriptions</span>
+      </header>
+
+      <div class="sysadmin-widget__body">
+        <div class="sysadmin-widget__number-link">
+          <span class="sysadmin-widget__number">{{ kpis().subscriptions.active }}</span>
+          <img
+            class="sysadmin-widget__link-icon"
+            [src]="SVG.foreign"
+            alt="open"
+          />
+        </div>
+
+        <div class="sysadmin-widget__extra">
+          <h6 class="sysadmin-widget__extra-title-warning">Nearing Expiry</h6>
+          <h5 class="sysadmin-widget__extra-number-warning">{{ kpis().subscriptions.nearExpiry }}</h5>
+        </div>
+      </div>
+    </article>
+
+    <article class="sysadmin-widget">
+      <header class="sysadmin-widget__header">
+        <img
+          class="sysadmin-widget__icon"
+          [src]="SVG.graph"
+          alt="Avg. number"
+        />
+        <span class="sysadmin-widget__title">Avg. number patients/facility</span>
+      </header>
+
+      <div class="sysadmin-widget__body">
+        <div class="sysadmin-widget__number-link">
+          <span class="sysadmin-widget__number">{{ kpis().patientFacilityRatio.average }}</span>
+          <img
+            class="sysadmin-widget__link-icon"
+            [src]="SVG.foreign"
+            alt="open"
+          />
+        </div>
+        <div class="sysadmin-widget__extra">
+          <h6 class="sysadmin-widget__extra-title">Top: {{ kpis().patientFacilityRatio.topFacility.name }}</h6>
+          <h5 class="sysadmin-widget__extra-number">
+            {{ kpis().patientFacilityRatio.topFacility.patientCount }}
+          </h5>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="dynamic-area">
+  <mdcr-list-of-facilities />
+  <router-outlet />
+</section>

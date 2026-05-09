@@ -1,0 +1,58 @@
+@use 'ui-kit-vars';
+@use 'ui-kit-typography';
+
+.date-picker {
+  position: relative;
+  display: flex;
+  width: auto;
+  height: 40px;
+  padding: 8px 16px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--stroke-primary);
+  background: var(--bg-primary);
+  cursor: pointer;
+  @extend %text-14-muted;
+
+  &--has-dates {
+    background: var(--bg-accent-blue);
+    color: var(--text-body-secondary);
+    border: none;
+    cursor: default;
+  }
+
+  &:hover:not(&--has-dates),
+  &:focus {
+    border: 1px solid var(--stroke-accent);
+  }
+
+  &:focus {
+    color: var(--text-accent-dark-blue);
+  }
+
+  &__period {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__selected-dates {
+    @extend %text-date-white;
+  }
+
+  & img {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  &__close {
+    cursor: pointer;
+  }
+
+  &__arrow--rotate {
+    transform: rotate(180deg);
+    transition: transform 0.2 ease;
+  }
+}

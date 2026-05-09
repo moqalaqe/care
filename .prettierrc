@@ -1,0 +1,17 @@
+{
+  "printWidth": 120,
+  "singleQuote": true,
+  "quoteProps": "as-needed",
+  "endOfLine": "auto",
+  "proseWrap": "preserve",
+  "singleAttributePerLine": true,
+  "bracketSpacing": true,
+  "overrides": [
+    {
+      "files": "*.html",
+      "options": {
+        "parser": "angular"
+      }
+    }
+  ]
+}
